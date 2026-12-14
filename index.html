@@ -1,0 +1,3838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#070b16">
+
+    <meta
+        name="description"
+        content="SILVERSTAR Basketball Lab Pro 농구 AI 자세분석 및 생체역학 비교분석 시스템"
+    >
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <title>SILVERSTAR | BASKETBALL LAB PRO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script
+        defer
+        src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+    <script
+        defer
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
+        }
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ===============================
+         배경 시스템
+    ================================= -->
+
+    <div class="arena-background" aria-hidden="true">
+        <div class="arena-lights"></div>
+        <div class="arena-gradient"></div>
+        <div class="arena-grid"></div>
+        <div class="arena-glow"></div>
+    </div>
+
+    <!-- ===============================
+         로딩 화면
+    ================================= -->
+
+    <div
+        id="loadingScreen"
+        class="loading-screen"
+        role="status"
+        hidden
+    >
+        <div class="loading-content">
+
+            <div class="loading-star">★</div>
+
+            <h1>SILVERSTAR</h1>
+
+            <p>BASKETBALL LAB PRO</p>
+
+            <div class="loading-track">
+                <div id="loadingProgress"></div>
+            </div>
+
+            <p id="loadingMessage">
+                분석 시스템 준비 중
+            </p>
+
+            <button
+                type="button"
+                id="cancelLoading"
+                data-action="cancel-loading"
+                hidden
+            >
+                취소
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ===============================
+         메인 앱
+    ================================= -->
+
+    <div id="app" class="app-shell">
+
+        <!-- 사이드바 -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="brand">
+
+                <svg
+                    class="brand-logo"
+                    viewBox="0 0 100 100"
+                    aria-label="실버스타 로고"
+                    role="img"
+                >
+                    <defs>
+                        <linearGradient
+                            id="silverGradient"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                        >
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#b8c9df"/>
+                            <stop offset="100%" stop-color="#64748b"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path
+                        d="M50 3 L62 35 L97 36 L70 57 L79 92 L50 72 L21 92 L30 57 L3 36 L38 35 Z"
+                        fill="url(#silverGradient)"
+                    />
+
+                    <path
+                        d="M50 21 L57 43 L80 43 L61 56 L68 78 L50 64 L32 78 L39 56 L20 43 L43 43 Z"
+                        fill="#0b1730"
+                    />
+
+                    <circle
+                        cx="50"
+                        cy="50"
+                        r="11"
+                        fill="#ff7138"
+                    />
+
+                    <path
+                        d="M39 50 H61 M50 39 V61 M43 42 Q55 50 43 58 M57 42 Q45 50 57 58"
+                        fill="none"
+                        stroke="#15213b"
+                        stroke-width="1.5"
+                    />
+                </svg>
+
+                <div class="brand-text">
+                    <strong>SILVERSTAR</strong>
+                    <span>BASKETBALL LAB</span>
+                </div>
+
+                <span class="pro-badge">PRO</span>
+
+            </div>
+
+            <nav class="sidebar-nav" aria-label="메인 메뉴">
+
+                <p class="nav-label">MAIN</p>
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboard"
+                    aria-current="page"
+                >
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>대시보드</span>
+                </button>
+
+                <button class="nav-item" data-page="players">
+                    <i data-lucide="users"></i>
+                    <span>선수 관리</span>
+                </button>
+
+                <button class="nav-item" data-page="motions">
+                    <i data-lucide="activity"></i>
+                    <span>동작 선택</span>
+                    <small>72</small>
+                </button>
+
+                <p class="nav-label">ANALYSIS</p>
+
+                <button class="nav-item" data-page="analysis">
+                    <i data-lucide="scan-line"></i>
+                    <span>AI 자세분석</span>
+                </button>
+
+                <button class="nav-item" data-page="comparison">
+                    <i data-lucide="columns-2"></i>
+                    <span>비교분석</span>
+                    <small class="hot-badge">CORE</small>
+                </button>
+
+                <button class="nav-item" data-page="three">
+                    <i data-lucide="box"></i>
+                    <span>3D 동작분석</span>
+                </button>
+
+                <button class="nav-item" data-page="biomechanics">
+                    <i data-lucide="workflow"></i>
+                    <span>생체역학</span>
+                </button>
+
+                <button class="nav-item" data-page="trajectory">
+                    <i data-lucide="route"></i>
+                    <span>궤적 분석</span>
+                </button>
+
+                <p class="nav-label">PERFORMANCE</p>
+
+                <button class="nav-item" data-page="records">
+                    <i data-lucide="database"></i>
+                    <span>분석 기록</span>
+                </button>
+
+                <button class="nav-item" data-page="progress">
+                    <i data-lucide="trending-up"></i>
+                    <span>성장 분석</span>
+                </button>
+
+                <button class="nav-item" data-page="reports">
+                    <i data-lucide="file-chart-column"></i>
+                    <span>분석 리포트</span>
+                </button>
+
+                <p class="nav-label">SYSTEM</p>
+
+                <button class="nav-item" data-page="settings">
+                    <i data-lucide="settings"></i>
+                    <span>환경설정</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <div class="system-status">
+                    <span id="aiStatusDot" class="status-dot"></span>
+                    <span id="aiStatusText">AI 준비 대기</span>
+                </div>
+
+                <small>SLB PRO · V1.0</small>
+
+                <small>SPORTS SCIENCE PROJECT</small>
+
+            </div>
+
+        </aside>
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+            data-action="close-sidebar"
+            hidden
+        ></div>
+
+        <!-- ===============================
+             메인 콘텐츠
+        ================================= -->
+
+        <div class="main-layout">
+
+            <!-- 상단 헤더 -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="icon-button mobile-menu"
+                        data-action="toggle-sidebar"
+                        aria-label="메뉴 열기"
+                    >
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div>
+                        <p id="pageSubtitle">PERFORMANCE CENTER</p>
+                        <h1 id="pageTitle">대시보드</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="player-selector">
+
+                        <i data-lucide="user-round"></i>
+
+                        <select id="activePlayer" aria-label="현재 선수">
+                            <option value="">선수 선택</option>
+                        </select>
+
+                    </div>
+
+                    <button
+                        class="icon-button"
+                        data-action="undo"
+                        aria-label="실행 취소"
+                        id="undoButton"
+                        disabled
+                    >
+                        <i data-lucide="undo-2"></i>
+                    </button>
+
+                    <button
+                        class="icon-button"
+                        data-action="redo"
+                        aria-label="다시 실행"
+                        id="redoButton"
+                        disabled
+                    >
+                        <i data-lucide="redo-2"></i>
+                    </button>
+
+                    <button
+                        class="icon-button"
+                        data-action="fullscreen"
+                        aria-label="전체 화면"
+                    >
+                        <i data-lucide="maximize"></i>
+                    </button>
+
+                    <button
+                        class="icon-button"
+                        data-page="settings"
+                        aria-label="설정"
+                    >
+                        <i data-lucide="settings"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main id="mainContent" class="main-content">
+
+                <!-- ===============================
+                     01. 대시보드
+                ================================= -->
+
+                <section
+                    id="page-dashboard"
+                    class="page active"
+                    data-view="dashboard"
+                >
+
+                    <div class="hero-card">
+
+                        <div class="hero-content">
+
+                            <span class="eyebrow">
+                                SILVERSTAR SPORTS SCIENCE
+                            </span>
+
+                            <h2>
+                                ANALYZE.<br>
+                                COMPARE.<br>
+                                <em>IMPROVE.</em>
+                            </h2>
+
+                            <p>
+                                움직임을 분석하고,
+                                차이를 발견하고,
+                                더 나은 플레이를 만들어보세요.
+                            </p>
+
+                            <div class="button-group">
+
+                                <button
+                                    class="btn btn-primary"
+                                    data-page="motions"
+                                >
+                                    <i data-lucide="scan"></i>
+                                    자세분석 시작
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-page="comparison"
+                                >
+                                    <i data-lucide="columns-2"></i>
+                                    비교분석
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="hero-visual" aria-hidden="true">
+
+                            <svg viewBox="0 0 440 320">
+
+                                <defs>
+                                    <linearGradient id="ballGradient">
+                                        <stop offset="0%" stop-color="#ffac58"/>
+                                        <stop offset="100%" stop-color="#ed481e"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <circle
+                                    cx="260"
+                                    cy="160"
+                                    r="130"
+                                    fill="none"
+                                    stroke="#ffffff"
+                                    stroke-opacity=".12"
+                                />
+
+                                <circle
+                                    cx="260"
+                                    cy="160"
+                                    r="105"
+                                    fill="url(#ballGradient)"
+                                />
+
+                                <g
+                                    fill="none"
+                                    stroke="#251910"
+                                    stroke-width="5"
+                                >
+                                    <path d="M155 160 H365"/>
+                                    <path d="M260 55 V265"/>
+                                    <path d="M190 82 Q300 160 190 238"/>
+                                    <path d="M330 82 Q220 160 330 238"/>
+                                </g>
+
+                                <path
+                                    d="M10 265 Q135 -50 415 150"
+                                    fill="none"
+                                    stroke="#55dfff"
+                                    stroke-width="3"
+                                    stroke-dasharray="8 8"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <i data-lucide="users"></i>
+                            <p>등록 선수</p>
+                            <strong id="statPlayers">0</strong>
+                            <span>명</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <i data-lucide="scan-line"></i>
+                            <p>누적 분석</p>
+                            <strong id="statAnalyses">0</strong>
+                            <span>회</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <i data-lucide="columns-2"></i>
+                            <p>비교분석</p>
+                            <strong id="statComparisons">0</strong>
+                            <span>회</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <i data-lucide="activity"></i>
+                            <p>지원 농구 동작</p>
+                            <strong id="statMotions">72</strong>
+                            <span>개</span>
+                        </article>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>선수 성장 그래프</h3>
+
+                                <select id="dashboardPeriod">
+                                    <option value="7">최근 7일</option>
+                                    <option value="30" selected>최근 30일</option>
+                                    <option value="90">최근 90일</option>
+                                    <option value="all">전체</option>
+                                </select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="dashboardGrowthChart"></canvas>
+                            </div>
+
+                            <p id="dashboardGrowthEmpty" class="empty-message">
+                                분석 기록을 저장하면 변화가 표시됩니다.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>동작별 분석 현황</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="dashboardMotionChart"></canvas>
+                            </div>
+
+                            <p id="dashboardMotionEmpty" class="empty-message">
+                                아직 분석 기록이 없습니다.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>최근 분석 기록</h3>
+
+                            <button
+                                class="text-button"
+                                data-page="records"
+                            >
+                                전체 보기
+                            </button>
+
+                        </div>
+
+                        <div id="recentRecords" class="record-list"></div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>즐겨찾는 동작</h3>
+                        </div>
+
+                        <div
+                            id="dashboardFavorites"
+                            class="motion-grid"
+                        ></div>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     02. 선수 관리
+                ================================= -->
+
+                <section
+                    id="page-players"
+                    class="page"
+                    data-view="players"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>ATHLETE MANAGEMENT</span>
+                            <h2>선수 관리</h2>
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="add-player"
+                        >
+                            <i data-lucide="user-plus"></i>
+                            선수 등록
+                        </button>
+
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input
+                            type="search"
+                            id="playerSearch"
+                            placeholder="선수 이름 또는 소속 검색"
+                        >
+
+                        <select id="playerPositionFilter">
+                            <option value="">전체 포지션</option>
+                            <option value="PG">포인트 가드</option>
+                            <option value="SG">슈팅 가드</option>
+                            <option value="SF">스몰 포워드</option>
+                            <option value="PF">파워 포워드</option>
+                            <option value="C">센터</option>
+                            <option value="ALL">올라운더</option>
+                        </select>
+
+                    </div>
+
+                    <div id="playerGrid" class="player-grid"></div>
+
+                    <div id="playerEmpty" class="empty-state">
+
+                        <i data-lucide="user-round-plus"></i>
+
+                        <h3>선수를 등록해주세요.</h3>
+
+                        <p>개인별 분석 결과와 성장 기록을 관리할 수 있습니다.</p>
+
+                    </div>
+
+                </section>
+
+                <!-- ===============================
+                     03. 농구 동작 선택
+                ================================= -->
+
+                <section
+                    id="page-motions"
+                    class="page"
+                    data-view="motions"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>MOTION LIBRARY</span>
+                            <h2>농구 동작 선택</h2>
+                            <p>9개 분류 · 72개 세부 동작</p>
+                        </div>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="custom-motion"
+                        >
+                            <i data-lucide="sliders-horizontal"></i>
+                            사용자 지정
+                        </button>
+
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input
+                            type="search"
+                            id="motionSearch"
+                            placeholder="점프슛, 크로스오버, 유로스텝 검색"
+                        >
+
+                        <select id="motionHand">
+                            <option value="right">오른손 중심</option>
+                            <option value="left">왼손 중심</option>
+                            <option value="both">양쪽 분석</option>
+                        </select>
+
+                    </div>
+
+                    <div id="motionCategories" class="category-tabs">
+
+                        <button class="active" data-category="all">
+                            전체 72
+                        </button>
+
+                        <button data-category="favorite">
+                            ★ 즐겨찾기
+                        </button>
+
+                        <button data-category="recent">
+                            최근 사용
+                        </button>
+
+                        <button data-category="shooting">
+                            슈팅 12
+                        </button>
+
+                        <button data-category="finishing">
+                            레이업·골밑 8
+                        </button>
+
+                        <button data-category="dribbling">
+                            드리블 10
+                        </button>
+
+                        <button data-category="passing">
+                            패스 8
+                        </button>
+
+                        <button data-category="defense">
+                            수비 8
+                        </button>
+
+                        <button data-category="rebound">
+                            리바운드 5
+                        </button>
+
+                        <button data-category="footwork">
+                            풋워크 10
+                        </button>
+
+                        <button data-category="post">
+                            포스트 플레이 5
+                        </button>
+
+                        <button data-category="agility">
+                            민첩성 6
+                        </button>
+
+                    </div>
+
+                    <div id="motionGrid" class="motion-grid"></div>
+
+                    <div id="motionEmpty" class="empty-state" hidden>
+                        해당하는 동작이 없습니다.
+                    </div>
+
+                    <article
+                        id="selectedMotionPanel"
+                        class="panel motion-detail"
+                        hidden
+                    >
+
+                        <div class="panel-header">
+
+                            <h3 id="selectedMotionName">선택 동작</h3>
+
+                            <button
+                                class="icon-button"
+                                data-action="favorite-motion"
+                                aria-label="즐겨찾기"
+                            >
+                                <i data-lucide="star"></i>
+                            </button>
+
+                        </div>
+
+                        <p id="selectedMotionDescription"></p>
+
+                        <div
+                            id="selectedMotionMetrics"
+                            class="metric-tags"
+                        ></div>
+
+                        <div id="motionCameraGuide"></div>
+
+                        <div class="button-group">
+
+                            <button
+                                class="btn btn-primary"
+                                data-action="start-selected-motion"
+                            >
+                                <i data-lucide="scan-line"></i>
+                                분석 시작
+                            </button>
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="compare-selected-motion"
+                            >
+                                비교분석
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     04. AI 자세분석
+                ================================= -->
+
+                <section
+                    id="page-analysis"
+                    class="page"
+                    data-view="analysis"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span>AI MOTION ANALYSIS</span>
+
+                            <h2 id="analysisMotionTitle">
+                                AI 자세분석
+                            </h2>
+
+                            <p id="analysisMotionDescription">
+                                분석할 농구 동작을 선택해주세요.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-page="motions"
+                        >
+                            <i data-lucide="repeat-2"></i>
+                            동작 변경
+                        </button>
+
+                    </div>
+
+                    <div class="source-toolbar">
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="start-camera"
+                        >
+                            <i data-lucide="camera"></i>
+                            실시간 카메라
+                        </button>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="upload-video"
+                        >
+                            <i data-lucide="upload"></i>
+                            영상 업로드
+                        </button>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="switch-camera"
+                        >
+                            <i data-lucide="switch-camera"></i>
+                            카메라 전환
+                        </button>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="camera-guide"
+                        >
+                            <i data-lucide="scan"></i>
+                            촬영 가이드
+                        </button>
+
+                        <input
+                            id="analysisVideoInput"
+                            type="file"
+                            accept="video/*"
+                            hidden
+                        >
+
+                        <select id="cameraQuality">
+                            <option value="720">기본 HD</option>
+                            <option value="1080" selected>고급 FHD</option>
+                            <option value="2160">울트라 4K 요청</option>
+                        </select>
+
+                        <select id="cameraView">
+                            <option value="front">정면</option>
+                            <option value="left">왼쪽 측면</option>
+                            <option value="right">오른쪽 측면</option>
+                            <option value="back">후면</option>
+                            <option value="diagonal">대각선</option>
+                        </select>
+
+                    </div>
+
+                    <div class="analysis-layout">
+
+                        <div class="analysis-main">
+
+                            <div
+                                id="analysisStage"
+                                class="video-stage"
+                            >
+
+                                <video
+                                    id="analysisVideo"
+                                    playsinline
+                                    muted
+                                    preload="metadata"
+                                ></video>
+
+                                <canvas
+                                    id="analysisGridCanvas"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="analysisTrajectoryCanvas"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="analysisPoseCanvas"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="analysisAngleCanvas"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="analysisBallCanvas"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="analysisEditCanvas"
+                                    class="overlay-canvas interaction-canvas"
+                                ></canvas>
+
+                                <div
+                                    id="analysisPlaceholder"
+                                    class="video-placeholder"
+                                >
+
+                                    <i data-lucide="scan-line"></i>
+
+                                    <h3>농구 자세분석 준비</h3>
+
+                                    <p>
+                                        카메라를 실행하거나 영상을 업로드하세요.
+                                    </p>
+
+                                </div>
+
+                                <div class="video-hud">
+
+                                    <div class="hud-top">
+
+                                        <span id="analysisLiveStatus">
+                                            READY
+                                        </span>
+
+                                        <span id="analysisTimer">
+                                            00:00.00
+                                        </span>
+
+                                        <span id="analysisFPS">
+                                            -- FPS
+                                        </span>
+
+                                    </div>
+
+                                    <div class="hud-bottom">
+
+                                        <span id="personTrackingStatus">
+                                            선수 인식 대기
+                                        </span>
+
+                                        <span id="ballTrackingStatus">
+                                            농구공 인식 대기
+                                        </span>
+
+                                        <span id="poseConfidence">
+                                            인식 품질 --
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    id="analysisCountdown"
+                                    class="countdown-overlay"
+                                    hidden
+                                >
+                                    3
+                                </div>
+
+                            </div>
+
+                            <!-- 영상 재생 -->
+
+                            <div class="video-controls">
+
+                                <input
+                                    id="analysisTimeline"
+                                    type="range"
+                                    min="0"
+                                    max="0"
+                                    step="0.001"
+                                    value="0"
+                                    aria-label="영상 재생 위치"
+                                >
+
+                                <div class="control-row">
+
+                                    <button
+                                        class="icon-button"
+                                        data-action="previous-frame"
+                                        aria-label="이전 프레임"
+                                    >
+                                        <i data-lucide="step-back"></i>
+                                    </button>
+
+                                    <button
+                                        class="play-button"
+                                        data-action="play-pause"
+                                        aria-label="재생 또는 일시정지"
+                                    >
+                                        <i data-lucide="play"></i>
+                                    </button>
+
+                                    <button
+                                        class="icon-button"
+                                        data-action="next-frame"
+                                        aria-label="다음 프레임"
+                                    >
+                                        <i data-lucide="step-forward"></i>
+                                    </button>
+
+                                    <span id="analysisTime">
+                                        00:00 / 00:00
+                                    </span>
+
+                                    <select id="analysisSpeed">
+                                        <option value="0.1">0.1배</option>
+                                        <option value="0.25">0.25배</option>
+                                        <option value="0.5">0.5배</option>
+                                        <option value="0.75">0.75배</option>
+                                        <option value="1" selected>1배</option>
+                                        <option value="1.5">1.5배</option>
+                                        <option value="2">2배</option>
+                                    </select>
+
+                                    <button
+                                        class="icon-button"
+                                        data-action="toggle-loop"
+                                        aria-label="반복 재생"
+                                    >
+                                        <i data-lucide="repeat"></i>
+                                    </button>
+
+                                    <button
+                                        class="icon-button"
+                                        data-action="capture-frame"
+                                        aria-label="화면 캡처"
+                                    >
+                                        <i data-lucide="camera"></i>
+                                    </button>
+
+                                    <button
+                                        class="icon-button"
+                                        data-action="fullscreen-analysis"
+                                        aria-label="영상 전체 화면"
+                                    >
+                                        <i data-lucide="maximize"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="button-group">
+
+                                <button
+                                    class="btn btn-danger"
+                                    data-action="record-video"
+                                    id="recordButton"
+                                >
+                                    <i data-lucide="circle"></i>
+                                    녹화 시작
+                                </button>
+
+                                <button
+                                    class="btn btn-primary"
+                                    data-action="run-analysis"
+                                >
+                                    <i data-lucide="brain-circuit"></i>
+                                    AI 정밀 분석
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="stop-analysis"
+                                >
+                                    <i data-lucide="square"></i>
+                                    분석 종료
+                                </button>
+
+                                <button
+                                    class="btn btn-success"
+                                    data-action="save-analysis"
+                                >
+                                    <i data-lucide="save"></i>
+                                    결과 저장
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- 분석 설정 -->
+
+                        <aside class="analysis-sidebar">
+
+                            <article class="panel">
+
+                                <div class="panel-header">
+                                    <h3>AI 표시 설정</h3>
+                                </div>
+
+                                <div class="toggle-list">
+
+                                    <label class="toggle-row">
+                                        <span>스켈레톤</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showSkeleton"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>관절점</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showJoints"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>관절각</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showAngles"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>신체 중심 추정</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showCenter"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>농구공 추적</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showBall"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>슛 궤적</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showShotPath"
+                                            checked
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>손목 궤적</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showWristPath"
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>고관절 궤적</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showHipPath"
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>발목 궤적</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showAnklePath"
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>수평·수직 기준선</span>
+                                        <input
+                                            type="checkbox"
+                                            id="showGrid"
+                                        >
+                                    </label>
+
+                                    <label class="toggle-row">
+                                        <span>좌우 반전</span>
+                                        <input
+                                            type="checkbox"
+                                            id="mirrorVideo"
+                                        >
+                                    </label>
+
+                                </div>
+
+                            </article>
+
+                            <article class="panel">
+
+                                <div class="panel-header">
+                                    <h3>선수 인식</h3>
+                                </div>
+
+                                <select id="targetSelection">
+                                    <option value="auto">자동 선수 선택</option>
+                                    <option value="center">중앙 선수 우선</option>
+                                    <option value="largest">가장 큰 선수 우선</option>
+                                    <option value="manual">화면 터치로 선택</option>
+                                </select>
+
+                                <select id="poseModel">
+                                    <option value="lite">빠른 인식</option>
+                                    <option value="full" selected>정밀 인식</option>
+                                    <option value="heavy">고정밀 인식</option>
+                                </select>
+
+                                <div class="field">
+
+                                    <label for="confidenceThreshold">
+                                        최소 인식 신뢰도
+                                    </label>
+
+                                    <input
+                                        id="confidenceThreshold"
+                                        type="range"
+                                        min="0.3"
+                                        max="0.95"
+                                        step="0.05"
+                                        value="0.6"
+                                    >
+
+                                    <output id="confidenceValue">
+                                        60%
+                                    </output>
+
+                                </div>
+
+                                <div class="field">
+
+                                    <label for="smoothingLevel">
+                                        관절 흔들림 보정
+                                    </label>
+
+                                    <input
+                                        id="smoothingLevel"
+                                        type="range"
+                                        min="0"
+                                        max="0.95"
+                                        step="0.05"
+                                        value="0.5"
+                                    >
+
+                                </div>
+
+                                <button
+                                    class="btn btn-secondary full-width"
+                                    data-action="reset-tracking"
+                                >
+                                    선수 재인식
+                                </button>
+
+                            </article>
+
+                            <article class="panel">
+
+                                <div class="panel-header">
+                                    <h3>수동 보정</h3>
+                                </div>
+
+                                <div class="button-stack">
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        data-action="edit-joints"
+                                    >
+                                        관절 위치 수정
+                                    </button>
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        data-action="edit-ball"
+                                    >
+                                        농구공 위치 수정
+                                    </button>
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        data-action="set-hoop"
+                                    >
+                                        골대 위치 지정
+                                    </button>
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        data-action="calibrate-distance"
+                                    >
+                                        실제 거리 보정
+                                    </button>
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        data-action="clear-corrections"
+                                    >
+                                        보정 초기화
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+                        </aside>
+
+                    </div>
+
+                    <!-- 관절각 실시간 표 -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>실시간 관절각</h3>
+
+                            <select id="jointDisplayMode">
+                                <option value="auto">동작 맞춤</option>
+                                <option value="all">전체 관절</option>
+                                <option value="left">왼쪽</option>
+                                <option value="right">오른쪽</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-scroll">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>관절</th>
+                                        <th>왼쪽</th>
+                                        <th>오른쪽</th>
+                                        <th>좌우 차이</th>
+                                        <th>인식 상태</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="jointAngleTable"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                    <div
+                        id="analysisMetrics"
+                        class="metrics-grid"
+                    ></div>
+
+                    <div class="two-column-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>관절각 변화</h3>
+                                <select id="analysisChartJoint"></select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="analysisAngleChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>좌우 균형 비교</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="analysisBalanceChart"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>주요 동작 구간</h3>
+
+                            <button
+                                class="text-button"
+                                data-action="add-keyframe"
+                            >
+                                장면 추가
+                            </button>
+                        </div>
+
+                        <div
+                            id="analysisKeyframes"
+                            class="keyframe-grid"
+                        ></div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>AI 분석 피드백</h3>
+                        </div>
+
+                        <div id="analysisFeedback" class="feedback-list">
+                            분석이 완료되면 측정 결과를 바탕으로 표시됩니다.
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     05. 비교분석 핵심 시스템
+                ================================= -->
+
+                <section
+                    id="page-comparison"
+                    class="page"
+                    data-view="comparison"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>ELITE MOTION COMPARISON</span>
+                            <h2>정밀 비교분석</h2>
+                            <p>두 선수의 움직임을 동일한 기준으로 비교합니다.</p>
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="run-comparison"
+                        >
+                            <i data-lucide="brain-circuit"></i>
+                            비교분석 실행
+                        </button>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="comparisonMotion">
+                                    비교 동작
+                                </label>
+                                <select id="comparisonMotion"></select>
+                            </div>
+
+                            <div class="field">
+                                <label for="comparisonSyncMode">
+                                    동기화 방식
+                                </label>
+
+                                <select id="comparisonSyncMode">
+                                    <option value="start">영상 시작점</option>
+                                    <option value="release">릴리스 기준</option>
+                                    <option value="takeoff">점프 시작 기준</option>
+                                    <option value="landing">착지 기준</option>
+                                    <option value="phase">동작 구간 정규화</option>
+                                    <option value="manual">직접 동기화</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="comparisonAlignment">
+                                    자세 정렬
+                                </label>
+
+                                <select id="comparisonAlignment">
+                                    <option value="hip">골반 중심</option>
+                                    <option value="shoulder">어깨 중심</option>
+                                    <option value="ankle">발목 중심</option>
+                                    <option value="none">원본 위치</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <div class="comparison-tabs">
+
+                        <button
+                            class="active"
+                            data-compare-view="split"
+                        >
+                            좌우 비교
+                        </button>
+
+                        <button data-compare-view="overlay">
+                            겹쳐보기
+                        </button>
+
+                        <button data-compare-view="three">
+                            3D 비교
+                        </button>
+
+                        <button data-compare-view="angles">
+                            관절각 비교
+                        </button>
+
+                        <button data-compare-view="trajectory">
+                            궤적 비교
+                        </button>
+
+                        <button data-compare-view="graphs">
+                            그래프 비교
+                        </button>
+
+                    </div>
+
+                    <div id="comparisonSources" class="comparison-grid">
+
+                        <!-- 선수 A -->
+
+                        <article class="compare-card athlete-a">
+
+                            <div class="panel-header">
+
+                                <h3>
+                                    <span class="player-a-color">A</span>
+                                    분석 선수
+                                </h3>
+
+                                <select id="comparePlayerA">
+                                    <option value="">선수 선택</option>
+                                </select>
+
+                            </div>
+
+                            <div class="video-stage" id="compareStageA">
+
+                                <video
+                                    id="compareVideoA"
+                                    playsinline
+                                    muted
+                                    preload="metadata"
+                                ></video>
+
+                                <canvas
+                                    id="compareCanvasA"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="comparePathA"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <div
+                                    id="comparePlaceholderA"
+                                    class="video-placeholder"
+                                >
+                                    <i data-lucide="upload"></i>
+                                    <p>본인 영상 업로드</p>
+                                </div>
+
+                            </div>
+
+                            <input
+                                type="file"
+                                id="compareInputA"
+                                accept="video/*"
+                                hidden
+                            >
+
+                            <div class="button-group">
+
+                                <button
+                                    class="btn btn-primary"
+                                    data-action="upload-compare-a"
+                                >
+                                    영상 선택
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="load-record-a"
+                                >
+                                    기록 불러오기
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="set-sync-a"
+                                >
+                                    기준점 지정
+                                </button>
+
+                            </div>
+
+                            <input
+                                id="compareTimelineA"
+                                type="range"
+                                min="0"
+                                max="0"
+                                step="0.001"
+                                value="0"
+                                aria-label="선수 A 영상 위치"
+                            >
+
+                            <div class="control-row">
+
+                                <button data-action="compare-prev-a">
+                                    이전
+                                </button>
+
+                                <span id="compareTimeA">00:00.00</span>
+
+                                <button data-action="compare-next-a">
+                                    다음
+                                </button>
+
+                                <label>
+                                    <input type="checkbox" id="mirrorA">
+                                    반전
+                                </label>
+
+                            </div>
+
+                            <div id="compareMetricsA" class="metric-tags"></div>
+
+                        </article>
+
+                        <!-- 선수 B -->
+
+                        <article class="compare-card athlete-b">
+
+                            <div class="panel-header">
+
+                                <h3>
+                                    <span class="player-b-color">B</span>
+                                    비교 선수
+                                </h3>
+
+                                <select id="comparePlayerB">
+                                    <option value="">선수 선택</option>
+                                </select>
+
+                            </div>
+
+                            <div class="video-stage" id="compareStageB">
+
+                                <video
+                                    id="compareVideoB"
+                                    playsinline
+                                    muted
+                                    preload="metadata"
+                                ></video>
+
+                                <canvas
+                                    id="compareCanvasB"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <canvas
+                                    id="comparePathB"
+                                    class="overlay-canvas"
+                                ></canvas>
+
+                                <div
+                                    id="comparePlaceholderB"
+                                    class="video-placeholder"
+                                >
+                                    <i data-lucide="upload"></i>
+                                    <p>프로 선수 또는 비교 영상 업로드</p>
+                                </div>
+
+                            </div>
+
+                            <input
+                                type="file"
+                                id="compareInputB"
+                                accept="video/*"
+                                hidden
+                            >
+
+                            <div class="button-group">
+
+                                <button
+                                    class="btn btn-primary"
+                                    data-action="upload-compare-b"
+                                >
+                                    영상 선택
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="load-record-b"
+                                >
+                                    기록 불러오기
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="set-sync-b"
+                                >
+                                    기준점 지정
+                                </button>
+
+                            </div>
+
+                            <input
+                                id="compareTimelineB"
+                                type="range"
+                                min="0"
+                                max="0"
+                                step="0.001"
+                                value="0"
+                                aria-label="선수 B 영상 위치"
+                            >
+
+                            <div class="control-row">
+
+                                <button data-action="compare-prev-b">
+                                    이전
+                                </button>
+
+                                <span id="compareTimeB">00:00.00</span>
+
+                                <button data-action="compare-next-b">
+                                    다음
+                                </button>
+
+                                <label>
+                                    <input type="checkbox" id="mirrorB">
+                                    반전
+                                </label>
+
+                            </div>
+
+                            <div id="compareMetricsB" class="metric-tags"></div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- 동시 재생 -->
+
+                    <article class="panel sync-panel">
+
+                        <div class="panel-header">
+
+                            <h3>동작 동기화</h3>
+
+                            <label class="toggle-row">
+                                <span>동시 재생</span>
+                                <input
+                                    type="checkbox"
+                                    id="syncEnabled"
+                                    checked
+                                >
+                            </label>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="syncTimeline"
+                            min="0"
+                            max="1000"
+                            value="0"
+                            aria-label="통합 재생 위치"
+                        >
+
+                        <div class="control-row">
+
+                            <button
+                                class="icon-button"
+                                data-action="sync-previous"
+                                aria-label="이전 프레임"
+                            >
+                                <i data-lucide="step-back"></i>
+                            </button>
+
+                            <button
+                                class="play-button"
+                                data-action="sync-play"
+                                aria-label="동시 재생"
+                            >
+                                <i data-lucide="play"></i>
+                            </button>
+
+                            <button
+                                class="icon-button"
+                                data-action="sync-next"
+                                aria-label="다음 프레임"
+                            >
+                                <i data-lucide="step-forward"></i>
+                            </button>
+
+                            <select id="syncSpeed">
+                                <option value="0.1">0.1배</option>
+                                <option value="0.25">0.25배</option>
+                                <option value="0.5">0.5배</option>
+                                <option value="1" selected>1배</option>
+                                <option value="2">2배</option>
+                            </select>
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="auto-sync"
+                            >
+                                자동 동기화
+                            </button>
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="reset-sync"
+                            >
+                                초기화
+                            </button>
+
+                        </div>
+
+                        <div id="syncStatus" class="info-message">
+                            두 영상을 불러오면 동기화할 수 있습니다.
+                        </div>
+
+                    </article>
+
+                    <!-- 중첩 비교 -->
+
+                    <article
+                        id="comparisonOverlayPanel"
+                        class="panel"
+                        hidden
+                    >
+
+                        <div class="panel-header">
+                            <h3>스켈레톤 중첩 비교</h3>
+                        </div>
+
+                        <div class="video-stage">
+                            <canvas id="comparisonOverlayCanvas"></canvas>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="overlayOpacityA">
+                                    선수 A 투명도
+                                </label>
+
+                                <input
+                                    id="overlayOpacityA"
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                    value="0.9"
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="overlayOpacityB">
+                                    선수 B 투명도
+                                </label>
+
+                                <input
+                                    id="overlayOpacityB"
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                    value="0.75"
+                                >
+                            </div>
+
+                            <label class="toggle-row">
+                                <span>신체 크기 정규화</span>
+                                <input
+                                    type="checkbox"
+                                    id="normalizeBody"
+                                    checked
+                                >
+                            </label>
+
+                            <label class="toggle-row">
+                                <span>관절 차이 연결선</span>
+                                <input
+                                    type="checkbox"
+                                    id="showDifferenceLines"
+                                    checked
+                                >
+                            </label>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 3D 비교 -->
+
+                    <article
+                        id="comparisonThreePanel"
+                        class="panel"
+                        hidden
+                    >
+
+                        <div class="panel-header">
+                            <h3>3D 스켈레톤 비교</h3>
+                        </div>
+
+                        <div
+                            id="comparisonThreeViewport"
+                            class="three-viewport"
+                        ></div>
+
+                        <div class="button-group">
+                            <button data-action="compare-3d-front">정면</button>
+                            <button data-action="compare-3d-side">측면</button>
+                            <button data-action="compare-3d-top">위에서</button>
+                            <button data-action="compare-3d-reset">초기화</button>
+                        </div>
+
+                    </article>
+
+                    <!-- 유튜브 참고 영상 -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>프로 선수 참고 영상</h3>
+                            <i data-lucide="youtube"></i>
+                        </div>
+
+                        <div class="input-group">
+
+                            <input
+                                id="youtubeUrl"
+                                type="url"
+                                placeholder="유튜브 영상 링크를 입력하세요."
+                            >
+
+                            <button
+                                class="btn btn-primary"
+                                data-action="load-youtube"
+                            >
+                                불러오기
+                            </button>
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <input
+                                id="youtubeSearch"
+                                type="search"
+                                placeholder="예시) Stephen Curry shooting slow motion"
+                            >
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="search-youtube"
+                            >
+                                유튜브 검색
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="youtubePlayer"
+                            class="youtube-player"
+                        ></div>
+
+                        <p class="notice">
+                            유튜브 링크는 참고 재생용입니다.
+                            AI 정밀 비교에는 분석 권한이 있는 영상 파일을
+                            직접 업로드해주세요.
+                        </p>
+
+                    </article>
+
+                    <!-- 수치 비교 -->
+
+                    <article id="comparisonAnglePanel" class="panel">
+
+                        <div class="panel-header">
+                            <h3>관절각 및 생체역학 비교</h3>
+                        </div>
+
+                        <div class="table-scroll">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>분석 항목</th>
+                                        <th>선수 A</th>
+                                        <th>선수 B</th>
+                                        <th>차이</th>
+                                        <th>측정 품질</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="comparisonTable"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                    <article id="comparisonPathPanel" class="panel">
+
+                        <div class="panel-header">
+                            <h3>동작 궤적 비교</h3>
+
+                            <select id="comparisonPathType">
+                                <option value="ball">농구공</option>
+                                <option value="wrist">손목</option>
+                                <option value="hip">고관절</option>
+                                <option value="ankle">발목</option>
+                                <option value="center">신체 중심</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="comparisonTrajectoryChart"></canvas>
+                        </div>
+
+                    </article>
+
+                    <div
+                        id="comparisonGraphPanel"
+                        class="two-column-grid"
+                    >
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>동작 변화 비교</h3>
+                                <select id="comparisonMetric"></select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="comparisonLineChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>핵심 지표 비교</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="comparisonBarChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>분석 특성 비교</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="comparisonRadarChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>동작 단계별 차이</h3>
+                            </div>
+
+                            <div id="comparisonPhaseResults"></div>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>비교분석 코칭 피드백</h3>
+                        </div>
+
+                        <div
+                            id="comparisonFeedback"
+                            class="feedback-list"
+                        ></div>
+
+                    </article>
+
+                    <div class="button-group">
+
+                        <button
+                            class="btn btn-success"
+                            data-action="save-comparison"
+                        >
+                            비교 결과 저장
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="comparison-report"
+                        >
+                            비교 리포트 생성
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- ===============================
+                     06. 3D 분석
+                ================================= -->
+
+                <section
+                    id="page-three"
+                    class="page"
+                    data-view="three"
+                    hidden
+                >
+
+                    <div class="section-heading">
+                        <div>
+                            <span>3D MOTION LAB</span>
+                            <h2>3D 동작분석</h2>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>3D 자세 모델</h3>
+
+                            <select id="threeSource">
+                                <option value="current">현재 분석</option>
+                                <option value="A">비교 선수 A</option>
+                                <option value="B">비교 선수 B</option>
+                            </select>
+
+                        </div>
+
+                        <div
+                            id="threeViewport"
+                            class="three-viewport"
+                        ></div>
+
+                        <div class="button-group">
+
+                            <button data-three-view="front">정면</button>
+                            <button data-three-view="back">후면</button>
+                            <button data-three-view="left">좌측면</button>
+                            <button data-three-view="right">우측면</button>
+                            <button data-three-view="top">상단</button>
+                            <button data-three-view="diagonal">대각선</button>
+                            <button data-three-view="reset">초기화</button>
+
+                        </div>
+
+                        <input
+                            id="threeTimeline"
+                            type="range"
+                            min="0"
+                            max="0"
+                            value="0"
+                            aria-label="3D 동작 프레임"
+                        >
+
+                        <div class="control-row">
+
+                            <button data-action="three-previous">
+                                이전
+                            </button>
+
+                            <button data-action="three-play">
+                                재생
+                            </button>
+
+                            <button data-action="three-next">
+                                다음
+                            </button>
+
+                            <select id="threeSpeed">
+                                <option value="0.25">0.25배</option>
+                                <option value="0.5">0.5배</option>
+                                <option value="1" selected>1배</option>
+                                <option value="2">2배</option>
+                            </select>
+
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>3D 표시 설정</h3>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <label class="toggle-row">
+                                관절점
+                                <input type="checkbox" id="threeJoints" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                연결선
+                                <input type="checkbox" id="threeBones" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                지면 격자
+                                <input type="checkbox" id="threeGrid" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                신체 중심
+                                <input type="checkbox" id="threeCenter" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                관절 궤적
+                                <input type="checkbox" id="threePaths">
+                            </label>
+
+                            <label class="toggle-row">
+                                좌표축
+                                <input type="checkbox" id="threeAxes">
+                            </label>
+
+                            <label class="toggle-row">
+                                자동 회전
+                                <input type="checkbox" id="threeRotate">
+                            </label>
+
+                            <label class="toggle-row">
+                                관절각 표시
+                                <input type="checkbox" id="threeAngles" checked>
+                            </label>
+
+                        </div>
+
+                    </article>
+
+                    <div id="threeMetrics" class="metrics-grid"></div>
+
+                    <p class="notice">
+                        단일 카메라 기반 3D 자세는 AI가 추정한 좌표입니다.
+                        실제 깊이와 거리에는 오차가 발생할 수 있습니다.
+                    </p>
+
+                </section>
+
+                <!-- ===============================
+                     07. 생체역학
+                ================================= -->
+
+                <section
+                    id="page-biomechanics"
+                    class="page"
+                    data-view="biomechanics"
+                    hidden
+                >
+
+                    <div class="section-heading">
+                        <div>
+                            <span>BIOMECHANICS</span>
+                            <h2>생체역학 분석</h2>
+                        </div>
+                    </div>
+
+                    <div id="biomechanicsMetrics" class="metrics-grid"></div>
+
+                    <div class="two-column-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>관절각속도</h3>
+                                <select id="angularVelocityJoint"></select>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="angularVelocityChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>신체 중심 이동 추정</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="centerMovementChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>좌우 관절 대칭성</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="symmetryChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>동작 단계별 소요 시간</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="phaseDurationChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>몸통 기울기 변화</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="trunkAngleChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>관절 움직임 범위</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="jointRangeChart"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>운동학적 분석 결과</h3>
+                        </div>
+
+                        <div class="table-scroll">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>항목</th>
+                                        <th>최소</th>
+                                        <th>최대</th>
+                                        <th>평균</th>
+                                        <th>변화량</th>
+                                        <th>단위</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="biomechanicsTable"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>동작 연결 순서</h3>
+                        </div>
+
+                        <div id="kineticChain" class="phase-timeline"></div>
+
+                    </article>
+
+                    <p class="notice">
+                        영상 기반 분석은 관절 움직임과 위치를 추정합니다.
+                        지면반력, 근활성도, 관절 부하 등은 별도의 측정 장비가
+                        필요합니다.
+                    </p>
+
+                </section>
+
+                <!-- ===============================
+                     08. 궤적 분석
+                ================================= -->
+
+                <section
+                    id="page-trajectory"
+                    class="page"
+                    data-view="trajectory"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>TRAJECTORY ANALYSIS</span>
+                            <h2>슛 및 신체 궤적 분석</h2>
+                        </div>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>궤적 시각화</h3>
+
+                            <select id="trajectoryType">
+                                <option value="ball">농구공</option>
+                                <option value="leftWrist">왼쪽 손목</option>
+                                <option value="rightWrist">오른쪽 손목</option>
+                                <option value="leftHip">왼쪽 고관절</option>
+                                <option value="rightHip">오른쪽 고관절</option>
+                                <option value="leftAnkle">왼쪽 발목</option>
+                                <option value="rightAnkle">오른쪽 발목</option>
+                                <option value="center">신체 중심</option>
+                            </select>
+
+                        </div>
+
+                        <div class="video-stage">
+
+                            <canvas
+                                id="trajectoryDisplay"
+                                width="1280"
+                                height="720"
+                            ></canvas>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <label class="toggle-row">
+                                실제 추적점
+                                <input
+                                    type="checkbox"
+                                    id="trajectoryRaw"
+                                    checked
+                                >
+                            </label>
+
+                            <label class="toggle-row">
+                                보정 궤적
+                                <input
+                                    type="checkbox"
+                                    id="trajectorySmooth"
+                                    checked
+                                >
+                            </label>
+
+                            <label class="toggle-row">
+                                포물선 근사
+                                <input
+                                    type="checkbox"
+                                    id="trajectoryFit"
+                                    checked
+                                >
+                            </label>
+
+                            <label class="toggle-row">
+                                최고점 표시
+                                <input
+                                    type="checkbox"
+                                    id="trajectoryPeak"
+                                    checked
+                                >
+                            </label>
+
+                            <label class="toggle-row">
+                                릴리스 표시
+                                <input
+                                    type="checkbox"
+                                    id="trajectoryRelease"
+                                    checked
+                                >
+                            </label>
+
+                        </div>
+
+                    </article>
+
+                    <div id="trajectoryMetrics" class="metrics-grid"></div>
+
+                    <div class="two-column-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>공의 높이 변화</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="ballHeightChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>이동 속도 변화</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="ballSpeedChart"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>슛 분석 상세 결과</h3>
+                        </div>
+
+                        <div id="shotDetails" class="detail-grid"></div>
+
+                    </article>
+
+                    <p class="notice">
+                        실제 거리와 높이 계산에는 거리 보정이 필요합니다.
+                        보정되지 않은 영상은 화면 좌표 또는 상대적인 단위로
+                        표시됩니다.
+                    </p>
+
+                </section>
+
+                <!-- ===============================
+                     09. 분석 기록
+                ================================= -->
+
+                <section
+                    id="page-records"
+                    class="page"
+                    data-view="records"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>ANALYSIS ARCHIVE</span>
+                            <h2>분석 기록</h2>
+                        </div>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="export-csv"
+                        >
+                            CSV 내보내기
+                        </button>
+
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input
+                            id="recordSearch"
+                            type="search"
+                            placeholder="선수 또는 동작 검색"
+                        >
+
+                        <select id="recordPlayerFilter">
+                            <option value="">전체 선수</option>
+                        </select>
+
+                        <select id="recordMotionFilter">
+                            <option value="">전체 동작</option>
+                        </select>
+
+                        <select id="recordTypeFilter">
+                            <option value="">전체 분석</option>
+                            <option value="single">개인 분석</option>
+                            <option value="comparison">비교분석</option>
+                        </select>
+
+                        <input
+                            id="recordStartDate"
+                            type="date"
+                            aria-label="검색 시작일"
+                        >
+
+                        <input
+                            id="recordEndDate"
+                            type="date"
+                            aria-label="검색 종료일"
+                        >
+
+                        <button data-action="reset-record-filter">
+                            필터 초기화
+                        </button>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="table-scroll">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>날짜</th>
+                                        <th>선수</th>
+                                        <th>동작</th>
+                                        <th>유형</th>
+                                        <th>분석 구간</th>
+                                        <th>인식 품질</th>
+                                        <th>관리</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recordsTable"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="recordsEmpty" class="empty-state">
+                            저장된 분석 기록이 없습니다.
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     10. 성장 분석
+                ================================= -->
+
+                <section
+                    id="page-progress"
+                    class="page"
+                    data-view="progress"
+                    hidden
+                >
+
+                    <div class="section-heading">
+                        <div>
+                            <span>PERFORMANCE DEVELOPMENT</span>
+                            <h2>선수 성장 분석</h2>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <select id="progressPlayer">
+                            <option value="">선수 선택</option>
+                        </select>
+
+                        <select id="progressMotion">
+                            <option value="">동작 선택</option>
+                        </select>
+
+                        <select id="progressMetric">
+                            <option value="">분석 지표 선택</option>
+                        </select>
+
+                        <select id="progressPeriod">
+                            <option value="7">최근 7일</option>
+                            <option value="30">최근 30일</option>
+                            <option value="90">최근 90일</option>
+                            <option value="180">최근 6개월</option>
+                            <option value="365">최근 1년</option>
+                            <option value="all" selected>전체 기간</option>
+                        </select>
+
+                    </div>
+
+                    <div id="progressMetrics" class="metrics-grid"></div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>기간별 변화</h3>
+                        </div>
+
+                        <div class="chart-container chart-large">
+                            <canvas id="progressLineChart"></canvas>
+                        </div>
+
+                    </article>
+
+                    <div class="two-column-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>첫 측정과 최근 측정</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="progressBarChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>동작 일관성</h3>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="consistencyChart"></canvas>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <h3>성장 분석 요약</h3>
+                        </div>
+
+                        <div id="progressFeedback"></div>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     11. 분석 리포트
+                ================================= -->
+
+                <section
+                    id="page-reports"
+                    class="page"
+                    data-view="reports"
+                    hidden
+                >
+
+                    <div class="section-heading no-print">
+
+                        <div>
+                            <span>PERFORMANCE REPORT</span>
+                            <h2>분석 리포트</h2>
+                        </div>
+
+                        <div class="button-group">
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="export-report-image"
+                            >
+                                이미지 저장
+                            </button>
+
+                            <button
+                                class="btn btn-primary"
+                                data-action="print-report"
+                            >
+                                <i data-lucide="printer"></i>
+                                PDF / 인쇄
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-bar no-print">
+
+                        <select id="reportPlayer">
+                            <option value="">선수 선택</option>
+                        </select>
+
+                        <select id="reportRecord">
+                            <option value="">분석 기록 선택</option>
+                        </select>
+
+                        <select id="reportType">
+                            <option value="individual">개인 리포트</option>
+                            <option value="comparison">비교 리포트</option>
+                            <option value="progress">성장 리포트</option>
+                        </select>
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="generate-report"
+                        >
+                            리포트 생성
+                        </button>
+
+                    </div>
+
+                    <article id="reportDocument" class="report-document">
+
+                        <header class="report-header">
+
+                            <div>
+                                <h2>★ SILVERSTAR</h2>
+                                <p>BASKETBALL LAB PRO</p>
+                            </div>
+
+                            <div>
+                                <h3 id="reportTitle">농구 자세분석 보고서</h3>
+                                <p id="reportDate"></p>
+                            </div>
+
+                        </header>
+
+                        <section class="report-section">
+
+                            <h3>01. 선수 기본 정보</h3>
+
+                            <div
+                                id="reportPlayerInfo"
+                                class="report-info-grid"
+                            ></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>02. 핵심 측정 결과</h3>
+
+                            <div
+                                id="reportMetrics"
+                                class="metrics-grid"
+                            ></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>03. 주요 동작 사진</h3>
+
+                            <div
+                                id="reportSnapshots"
+                                class="keyframe-grid"
+                            ></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>04. 관절각 및 생체역학</h3>
+
+                            <div class="table-scroll">
+
+                                <table class="data-table">
+
+                                    <thead id="reportTableHead"></thead>
+
+                                    <tbody id="reportTableBody"></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>05. 시각화 분석</h3>
+
+                            <div class="two-column-grid">
+
+                                <div class="chart-container">
+                                    <canvas id="reportRadarChart"></canvas>
+                                </div>
+
+                                <div class="chart-container">
+                                    <canvas id="reportBarChart"></canvas>
+                                </div>
+
+                                <div class="chart-container">
+                                    <canvas id="reportLineChart"></canvas>
+                                </div>
+
+                                <div class="chart-container">
+                                    <canvas id="reportBalanceChart"></canvas>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>06. 궤적 분석</h3>
+
+                            <canvas
+                                id="reportTrajectoryCanvas"
+                                width="1000"
+                                height="500"
+                            ></canvas>
+
+                            <div id="reportTrajectoryDetails"></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>07. 비교분석 결과</h3>
+
+                            <div id="reportComparison"></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>08. 주요 관찰 결과</h3>
+
+                            <div id="reportStrengths"></div>
+
+                            <div id="reportImprovements"></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>09. 추천 훈련 프로그램</h3>
+
+                            <div id="reportTraining"></div>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>10. 지도자 피드백</h3>
+
+                            <textarea
+                                id="coachNotes"
+                                rows="6"
+                                placeholder="지도자 의견을 작성하세요."
+                            ></textarea>
+
+                            <div id="printedCoachNotes"></div>
+
+                            <button
+                                class="btn btn-secondary no-print"
+                                data-action="save-coach-notes"
+                            >
+                                의견 저장
+                            </button>
+
+                        </section>
+
+                        <section class="report-section">
+
+                            <h3>11. 측정 신뢰도 및 참고자료</h3>
+
+                            <div id="reportQuality"></div>
+
+                            <div id="reportReferences"></div>
+
+                        </section>
+
+                        <footer class="report-footer">
+
+                            <p>
+                                본 결과는 카메라 영상과 AI 기반 추정치를 활용한
+                                스포츠 동작 분석 자료입니다.
+                            </p>
+
+                            <strong>
+                                SILVERSTAR BASKETBALL LAB PRO
+                            </strong>
+
+                        </footer>
+
+                    </article>
+
+                </section>
+
+                <!-- ===============================
+                     12. 환경설정
+                ================================= -->
+
+                <section
+                    id="page-settings"
+                    class="page"
+                    data-view="settings"
+                    hidden
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span>SYSTEM SETTINGS</span>
+                            <h2>환경설정</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="two-column-grid">
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>분석 환경</h3>
+                            </div>
+
+                            <div class="field">
+
+                                <label for="defaultCamera">
+                                    기본 카메라
+                                </label>
+
+                                <select id="defaultCamera">
+                                    <option value="environment">후면</option>
+                                    <option value="user">전면</option>
+                                </select>
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="analysisRate">
+                                    목표 분석 빈도
+                                </label>
+
+                                <select id="analysisRate">
+                                    <option value="10">초당 10회</option>
+                                    <option value="15">초당 15회</option>
+                                    <option value="30" selected>초당 30회</option>
+                                    <option value="60">초당 60회 요청</option>
+                                </select>
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="countdownSeconds">
+                                    촬영 카운트다운
+                                </label>
+
+                                <select id="countdownSeconds">
+                                    <option value="0">없음</option>
+                                    <option value="3" selected>3초</option>
+                                    <option value="5">5초</option>
+                                    <option value="10">10초</option>
+                                </select>
+
+                            </div>
+
+                            <label class="toggle-row">
+                                <span>자동 저장</span>
+                                <input type="checkbox" id="autoSave" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                <span>주요 장면 자동 캡처</span>
+                                <input type="checkbox" id="autoCapture" checked>
+                            </label>
+
+                            <label class="toggle-row">
+                                <span>음성 안내</span>
+                                <input type="checkbox" id="voiceGuide">
+                            </label>
+
+                            <label class="toggle-row">
+                                <span>저사양 기기 최적화</span>
+                                <input type="checkbox" id="lowPowerMode">
+                            </label>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>시각화 설정</h3>
+                            </div>
+
+                            <div class="field">
+
+                                <label for="skeletonColor">
+                                    스켈레톤 색상
+                                </label>
+
+                                <input
+                                    type="color"
+                                    id="skeletonColor"
+                                    value="#00d9ff"
+                                >
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="jointColor">
+                                    관절점 색상
+                                </label>
+
+                                <input
+                                    type="color"
+                                    id="jointColor"
+                                    value="#ffffff"
+                                >
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="ballPathColor">
+                                    슛 궤적 색상
+                                </label>
+
+                                <input
+                                    type="color"
+                                    id="ballPathColor"
+                                    value="#ff843d"
+                                >
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="lineThickness">
+                                    연결선 두께
+                                </label>
+
+                                <input
+                                    id="lineThickness"
+                                    type="range"
+                                    min="1"
+                                    max="10"
+                                    value="4"
+                                >
+
+                            </div>
+
+                            <div class="field">
+
+                                <label for="jointRadius">
+                                    관절점 크기
+                                </label>
+
+                                <input
+                                    id="jointRadius"
+                                    type="range"
+                                    min="2"
+                                    max="15"
+                                    value="6"
+                                >
+
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>데이터 관리</h3>
+                            </div>
+
+                            <div class="button-stack">
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="backup-data"
+                                >
+                                    <i data-lucide="download"></i>
+                                    전체 데이터 백업
+                                </button>
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="restore-data"
+                                >
+                                    <i data-lucide="upload"></i>
+                                    백업 복구
+                                </button>
+
+                                <input
+                                    id="backupInput"
+                                    type="file"
+                                    accept=".json,application/json"
+                                    hidden
+                                >
+
+                                <button
+                                    class="btn btn-secondary"
+                                    data-action="recover-session"
+                                >
+                                    마지막 분석 복구
+                                </button>
+
+                                <button
+                                    class="btn btn-danger"
+                                    data-action="clear-data"
+                                >
+                                    전체 데이터 삭제
+                                </button>
+
+                            </div>
+
+                            <div id="storageInfo" class="info-message"></div>
+
+                            <p class="notice">
+                                선수 기록은 기본적으로 현재 브라우저에 저장됩니다.
+                                브라우저 데이터를 삭제하기 전에 백업해주세요.
+                            </p>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-header">
+                                <h3>시스템 진단</h3>
+                            </div>
+
+                            <div id="systemDiagnostics"></div>
+
+                            <button
+                                class="btn btn-secondary"
+                                data-action="run-diagnostics"
+                            >
+                                기기 성능 및 호환성 확인
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                    <div class="button-group">
+
+                        <button
+                            class="btn btn-primary"
+                            data-action="save-settings"
+                        >
+                            설정 저장
+                        </button>
+
+                        <button
+                            class="btn btn-secondary"
+                            data-action="reset-settings"
+                        >
+                            기본값 복원
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer class="app-footer">
+
+                <span>
+                    SILVERSTAR BASKETBALL LAB PRO
+                </span>
+
+                <span>
+                    SPORTS SCIENCE · MOTION ANALYSIS
+                </span>
+
+            </footer>
+
+        </div>
+
+        <!-- ===============================
+             모바일 하단 메뉴
+        ================================= -->
+
+        <nav class="mobile-navigation" aria-label="모바일 메뉴">
+
+            <button data-page="dashboard" class="active">
+                <i data-lucide="house"></i>
+                <span>홈</span>
+            </button>
+
+            <button data-page="motions">
+                <i data-lucide="activity"></i>
+                <span>동작</span>
+            </button>
+
+            <button data-page="analysis" class="mobile-main-action">
+                <i data-lucide="scan-line"></i>
+                <span>분석</span>
+            </button>
+
+            <button data-page="comparison">
+                <i data-lucide="columns-2"></i>
+                <span>비교</span>
+            </button>
+
+            <button data-action="toggle-sidebar">
+                <i data-lucide="menu"></i>
+                <span>더보기</span>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <!-- ===============================
+         선수 등록 및 수정
+    ================================= -->
+
+    <dialog id="playerDialog" class="modal">
+
+        <form id="playerForm">
+
+            <div class="modal-header">
+
+                <h2 id="playerDialogTitle">선수 등록</h2>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    data-action="close-dialog"
+                    aria-label="닫기"
+                >
+                    <i data-lucide="x"></i>
+                </button>
+
+            </div>
+
+            <input type="hidden" id="playerId">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="playerName">선수 이름 *</label>
+
+                    <input
+                        id="playerName"
+                        type="text"
+                        maxlength="40"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerTeam">소속</label>
+
+                    <input
+                        id="playerTeam"
+                        type="text"
+                        maxlength="70"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerNumber">등번호</label>
+
+                    <input
+                        id="playerNumber"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="3"
+                        pattern="[0-9]{1,3}"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerPosition">포지션</label>
+
+                    <select id="playerPosition">
+                        <option value="PG">포인트 가드</option>
+                        <option value="SG">슈팅 가드</option>
+                        <option value="SF">스몰 포워드</option>
+                        <option value="PF">파워 포워드</option>
+                        <option value="C">센터</option>
+                        <option value="ALL">올라운더</option>
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerHeight">키 (cm)</label>
+
+                    <input
+                        id="playerHeight"
+                        type="number"
+                        min="50"
+                        max="280"
+                        step="0.1"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerWeight">체중 (kg)</label>
+
+                    <input
+                        id="playerWeight"
+                        type="number"
+                        min="10"
+                        max="300"
+                        step="0.1"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerHand">주사용 손</label>
+
+                    <select id="playerHand">
+                        <option value="right">오른손</option>
+                        <option value="left">왼손</option>
+                        <option value="both">양손</option>
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="playerPhoto">프로필 사진</label>
+
+                    <input
+                        id="playerPhoto"
+                        type="file"
+                        accept="image/*"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="field">
+
+                <label for="playerMemo">선수 메모</label>
+
+                <textarea
+                    id="playerMemo"
+                    rows="4"
+                    maxlength="2000"
+                ></textarea>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-action="close-dialog"
+                >
+                    취소
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    선수 저장
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- ===============================
+         사용자 지정 분석
+    ================================= -->
+
+    <dialog id="customMotionDialog" class="modal">
+
+        <form id="customMotionForm">
+
+            <div class="modal-header">
+
+                <h2>사용자 지정 분석</h2>
+
+                <button
+                    type="button"
+                    data-action="close-dialog"
+                    aria-label="닫기"
+                >
+                    <i data-lucide="x"></i>
+                </button>
+
+            </div>
+
+            <div class="field">
+
+                <label for="customMotionName">분석 이름</label>
+
+                <input
+                    id="customMotionName"
+                    type="text"
+                    maxlength="60"
+                    required
+                >
+
+            </div>
+
+            <div id="customMetricOptions" class="checkbox-grid"></div>
+
+            <div class="modal-actions">
+
+                <button type="button" data-action="close-dialog">
+                    취소
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    적용
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- ===============================
+         촬영 가이드
+    ================================= -->
+
+    <dialog id="cameraGuideDialog" class="modal">
+
+        <div class="modal-header">
+
+            <h2>동작별 촬영 가이드</h2>
+
+            <button data-action="close-dialog" aria-label="닫기">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div id="cameraGuideContent"></div>
+
+        <div class="guide-list">
+
+            <p>선수의 머리부터 발끝까지 화면에 포함해주세요.</p>
+
+            <p>카메라는 가능한 한 고정해주세요.</p>
+
+            <p>관절이 다른 사람이나 물체에 가려지지 않도록 해주세요.</p>
+
+            <p>비교분석은 두 영상의 촬영 방향을 동일하게 맞춰주세요.</p>
+
+            <p>슛 궤적은 선수와 농구공이 함께 보이도록 촬영해주세요.</p>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-primary"
+                data-action="close-dialog"
+            >
+                확인
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===============================
+         실제 거리 보정
+    ================================= -->
+
+    <dialog id="calibrationDialog" class="modal">
+
+        <form id="calibrationForm">
+
+            <div class="modal-header">
+
+                <h2>실제 거리 보정</h2>
+
+                <button
+                    type="button"
+                    data-action="close-dialog"
+                    aria-label="닫기"
+                >
+                    <i data-lucide="x"></i>
+                </button>
+
+            </div>
+
+            <p>
+                분석하려는 움직임과 같은 평면에 있는 기준 물체의
+                두 지점을 선택해주세요.
+            </p>
+
+            <canvas id="calibrationCanvas"></canvas>
+
+            <div class="field">
+
+                <label for="calibrationLength">
+                    두 지점 사이 실제 거리 (cm)
+                </label>
+
+                <input
+                    id="calibrationLength"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    step="0.1"
+                    required
+                >
+
+            </div>
+
+            <p id="calibrationStatus" class="info-message">
+                기준점 두 개를 선택하세요.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    data-action="reset-calibration"
+                >
+                    다시 선택
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    거리 보정 적용
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- ===============================
+         기록 선택
+    ================================= -->
+
+    <dialog id="recordPickerDialog" class="modal">
+
+        <div class="modal-header">
+
+            <h2>분석 기록 불러오기</h2>
+
+            <button data-action="close-dialog" aria-label="닫기">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <input
+            id="recordPickerSearch"
+            type="search"
+            placeholder="선수 또는 동작 검색"
+        >
+
+        <div id="recordPickerList" class="record-list"></div>
+
+    </dialog>
+
+    <!-- ===============================
+         분석 사진 확대
+    ================================= -->
+
+    <dialog id="snapshotDialog" class="modal modal-large">
+
+        <div class="modal-header">
+
+            <h2 id="snapshotTitle">주요 동작</h2>
+
+            <button data-action="close-dialog" aria-label="닫기">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <img id="snapshotImage" alt="분석 동작 캡처">
+
+        <div id="snapshotMetrics"></div>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-primary"
+                data-action="download-snapshot"
+            >
+                사진 저장
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===============================
+         사용자 확인
+    ================================= -->
+
+    <dialog id="confirmDialog" class="modal modal-small">
+
+        <h2 id="confirmTitle">확인</h2>
+
+        <p id="confirmMessage"></p>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-secondary"
+                id="confirmCancel"
+            >
+                취소
+            </button>
+
+            <button
+                class="btn btn-primary"
+                id="confirmAccept"
+            >
+                확인
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===============================
+         오류 안내
+    ================================= -->
+
+    <dialog id="errorDialog" class="modal modal-small">
+
+        <div class="modal-header">
+            <h2 id="errorTitle">오류 안내</h2>
+        </div>
+
+        <p id="errorMessage"></p>
+
+        <details>
+            <summary>상세 정보</summary>
+            <pre id="errorDetails"></pre>
+        </details>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn btn-primary"
+                data-action="close-dialog"
+            >
+                확인
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===============================
+         공통 처리용 캔버스
+    ================================= -->
+
+    <canvas id="processingCanvas" hidden></canvas>
+
+    <canvas id="ballProcessingCanvas" hidden></canvas>
+
+    <canvas id="captureCanvas" hidden></canvas>
+
+    <canvas id="exportCanvas" hidden></canvas>
+
+    <canvas id="reportExportCanvas" hidden></canvas>
+
+    <!-- 알림 -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <noscript>
+        이 프로그램은 JavaScript를 활성화해야 사용할 수 있습니다.
+    </noscript>
+
+    <!-- ===============================
+         프로그램 실행
+
+         app.js에서 analysis.js와
+         report.js를 ES Module로 연결
+    ================================= -->
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+</html>
