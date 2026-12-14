@@ -1,0 +1,5384 @@
+/* =========================================================
+   SILVERSTAR BASKETBALL LAB PRO
+   SPORTS SCIENCE & MOTION ANALYSIS
+   VERSION 1.0
+========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #060912;
+    --bg-secondary: #0a1020;
+    --bg-tertiary: #101a30;
+
+    --panel: rgba(15, 24, 44, 0.94);
+    --panel-light: rgba(24, 37, 63, 0.94);
+    --panel-dark: rgba(7, 13, 26, 0.96);
+
+    --white: #ffffff;
+    --text: #edf3ff;
+    --text-secondary: #a8b7ce;
+    --text-muted: #8293ae;
+
+    --silver: #c9d5e8;
+    --silver-light: #f1f5ff;
+
+    --blue: #2387ff;
+    --blue-light: #62b5ff;
+    --blue-dark: #0852cb;
+
+    --cyan: #29dfff;
+    --orange: #ff7638;
+    --orange-light: #ffab65;
+    --orange-dark: #d94b19;
+
+    --green: #35e7a0;
+    --yellow: #ffcf58;
+    --red: #ff526b;
+    --purple: #a58aff;
+
+    --player-a: #32b6ff;
+    --player-b: #ff833f;
+
+    --border: rgba(164, 190, 227, 0.15);
+    --border-light: rgba(174, 204, 245, 0.26);
+
+    --shadow:
+        0 12px 36px rgba(0, 0, 0, 0.26);
+
+    --shadow-blue:
+        0 0 25px rgba(35, 135, 255, 0.22);
+
+    --shadow-orange:
+        0 0 25px rgba(255, 118, 56, 0.22);
+
+    --radius-sm: 9px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+
+    --sidebar-width: 258px;
+    --header-height: 80px;
+    --mobile-nav-height: 72px;
+
+    --font-main:
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        sans-serif;
+
+    --font-sport:
+        "Barlow Condensed",
+        "Arial Narrow",
+        sans-serif;
+
+    --transition: 180ms ease;
+    --transition-slow: 320ms ease;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* =========================================================
+   01. 기본 초기화
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.sidebar-open {
+    overflow: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: var(--blue-light);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+select,
+input[type="checkbox"],
+input[type="range"],
+input[type="color"] {
+    cursor: pointer;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+
+    font-weight: 600;
+    line-height: 1.35;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition),
+        color var(--transition);
+
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+button svg,
+.lucide {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    stroke-width: 1.9;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+}
+
+svg {
+    display: block;
+}
+
+strong,
+output {
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    background: rgba(35, 135, 255, 0.45);
+    color: white;
+}
+
+/* =========================================================
+   02. 스크롤바
+========================================================= */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #344866 transparent;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #344866;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #506b90;
+}
+
+/* =========================================================
+   03. 경기장 배경
+========================================================= */
+
+.arena-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 70% -10%,
+            #142d53 0%,
+            transparent 53%
+        ),
+        radial-gradient(
+            ellipse at 95% 90%,
+            rgba(17, 50, 89, 0.28),
+            transparent 50%
+        ),
+        linear-gradient(
+            160deg,
+            #0b1222 0%,
+            #060912 50%,
+            #050810 100%
+        );
+}
+
+.arena-lights {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 0%,
+            rgba(84, 154, 255, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 5%,
+            rgba(49, 148, 255, 0.12),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 60%,
+            rgba(255, 106, 43, 0.055),
+            transparent 30%
+        );
+}
+
+.arena-gradient {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            130deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.018) 40%,
+            transparent 60%
+        );
+}
+
+.arena-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(95, 153, 228, 0.028) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(95, 153, 228, 0.028) 1px,
+            transparent 1px
+        );
+
+    background-size: 48px 48px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 90%
+        );
+}
+
+.arena-glow {
+    position: absolute;
+    top: -250px;
+    right: -180px;
+
+    width: 680px;
+    height: 680px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 118, 255, 0.09);
+
+    filter: blur(120px);
+}
+
+/* =========================================================
+   04. 메인 레이아웃
+========================================================= */
+
+.app-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.main-layout {
+    min-width: 0;
+    margin-left: var(--sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 2000px;
+
+    margin: 0 auto;
+    padding: 28px 30px 40px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.page {
+    min-width: 0;
+}
+
+.page:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    animation: pageEnter 300ms ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   05. 사이드바
+========================================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    z-index: 100;
+
+    width: var(--sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12, 20, 38, 0.99),
+            rgba(7, 12, 24, 0.99)
+        );
+
+    border-right: 1px solid var(--border);
+
+    box-shadow:
+        10px 0 40px rgba(0, 0, 0, 0.15);
+
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+
+    transition: transform var(--transition-slow);
+}
+
+.brand {
+    min-height: 94px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 20px 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-logo {
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    filter:
+        drop-shadow(0 0 12px rgba(160, 207, 255, 0.22));
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.brand-text strong {
+    font-family: var(--font-sport);
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.8px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #a9bddb
+        );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.brand-text span {
+    margin-top: 5px;
+
+    color: #8da5c9;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.pro-badge {
+    align-self: flex-start;
+
+    padding: 3px 5px;
+
+    border: 1px solid rgba(255, 133, 74, 0.45);
+    border-radius: 5px;
+
+    background: rgba(255, 118, 56, 0.1);
+    color: var(--orange-light);
+
+    font-family: var(--font-sport);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 12px;
+}
+
+.nav-label {
+    margin: 22px 12px 9px;
+
+    color: #788ba9;
+
+    font-family: var(--font-sport);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-label:first-child {
+    margin-top: 10px;
+}
+
+.nav-item {
+    position: relative;
+
+    width: 100%;
+    min-height: 46px;
+
+    justify-content: flex-start;
+    gap: 12px;
+
+    margin: 3px 0;
+    padding: 12px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #a7b8d2;
+
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+
+    overflow: hidden;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-item small {
+    margin-left: auto;
+
+    padding: 2px 7px;
+
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.07);
+    color: #c9d9f4;
+
+    font-family: var(--font-sport);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.nav-item .hot-badge {
+    color: #ffad76;
+    background: rgba(255, 118, 56, 0.12);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+    border-color: rgba(61, 150, 255, 0.27);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 135, 255, 0.24),
+            rgba(35, 135, 255, 0.065)
+        );
+
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.nav-item.active::before,
+.nav-item[aria-current="page"]::before {
+    content: "";
+
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+
+    width: 3px;
+
+    background: var(--blue-light);
+    border-radius: 0 5px 5px 0;
+
+    box-shadow: 0 0 12px var(--blue);
+}
+
+.nav-item.active svg {
+    color: var(--blue-light);
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 18px 22px;
+
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer small {
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.6px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--yellow);
+    box-shadow: 0 0 9px rgba(255, 207, 88, 0.5);
+}
+
+.status-dot.ready,
+.status-dot.online,
+.status-dot.success {
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(53, 231, 160, 0.65);
+}
+
+.status-dot.error,
+.status-dot.offline {
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(255, 82, 107, 0.5);
+}
+
+.status-dot.loading {
+    animation: pulse 1.2s ease infinite;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* =========================================================
+   06. 상단 헤더
+========================================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    min-height: calc(var(--header-height) + var(--safe-top));
+
+    padding:
+        calc(14px + var(--safe-top))
+        30px
+        14px;
+
+    background: rgba(7, 12, 24, 0.85);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.topbar-left h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.topbar-left p {
+    font-family: var(--font-sport);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--blue-light);
+}
+
+.player-selector {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.player-selector svg {
+    color: var(--blue-light);
+}
+
+.player-selector select {
+    min-width: 100px;
+    max-width: 185px;
+
+    padding-left: 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text);
+}
+
+.mobile-menu,
+.mobile-navigation {
+    display: none;
+}
+
+/* =========================================================
+   07. 버튼 시스템
+========================================================= */
+
+.btn {
+    min-height: 45px;
+    padding: 12px 19px;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    border-color: rgba(92, 169, 255, 0.4);
+
+    background:
+        linear-gradient(
+            135deg,
+            #248aff,
+            #1059dc
+        );
+
+    color: #fff;
+
+    box-shadow:
+        0 5px 16px rgba(17, 95, 223, 0.25);
+}
+
+.btn-secondary {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(43, 61, 91, 0.75),
+            rgba(25, 38, 61, 0.75)
+        );
+
+    border-color: var(--border-light);
+    color: var(--silver-light);
+}
+
+.btn-danger {
+    background:
+        linear-gradient(
+            135deg,
+            #e93d55,
+            #bc243e
+        );
+
+    border-color: rgba(255, 126, 144, 0.4);
+    color: #fff;
+}
+
+.btn-success {
+    background:
+        linear-gradient(
+            135deg,
+            #11855d,
+            #08704d
+        );
+
+    border-color: rgba(85, 240, 176, 0.3);
+    color: white;
+}
+
+.btn-orange {
+    background:
+        linear-gradient(
+            135deg,
+            #ff873f,
+            #d94b19
+        );
+
+    border-color: rgba(255, 180, 120, 0.4);
+    color: #fff;
+}
+
+.icon-button {
+    width: 43px;
+    height: 43px;
+    min-height: 43px;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.045);
+    color: #c0cee5;
+}
+
+.icon-button.active,
+button[aria-pressed="true"] {
+    color: var(--cyan);
+    background: rgba(41, 223, 255, 0.12);
+    border-color: rgba(41, 223, 255, 0.4);
+}
+
+.text-button {
+    min-height: 34px;
+    padding: 5px 8px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--blue-light);
+    font-size: 13px;
+}
+
+.play-button {
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    background: var(--blue);
+    color: white;
+
+    box-shadow: var(--shadow-blue);
+}
+
+.play-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+.button-group,
+.control-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-stack > button,
+.full-width {
+    width: 100%;
+}
+
+.recording,
+#recordButton.recording {
+    animation: recordingPulse 1.5s ease infinite;
+}
+
+@keyframes recordingPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 82, 107, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(255, 82, 107, 0);
+    }
+}
+
+/* =========================================================
+   08. 입력창 및 선택창
+========================================================= */
+
+input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+select,
+textarea {
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #0b1426;
+    color: var(--text);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #778ba9;
+}
+
+select option {
+    color: white;
+    background: #101b30;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+input[type="search"] {
+    flex: 1;
+}
+
+input[type="file"] {
+    max-width: 100%;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    color: white;
+    background: #1a3965;
+
+    cursor: pointer;
+}
+
+input[type="color"] {
+    width: 100%;
+    min-height: 43px;
+
+    padding: 4px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--bg-secondary);
+}
+
+input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+
+    margin: 0;
+
+    accent-color: var(--blue);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--blue);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.field > label {
+    color: #b9c9e1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.field output {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.input-group > input {
+    flex: 1;
+    min-width: 0;
+}
+
+.filter-bar,
+.source-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+
+    padding: 16px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.filter-bar > *,
+.source-toolbar > * {
+    max-width: 100%;
+}
+
+.filter-bar input[type="search"] {
+    min-width: min(240px, 100%);
+}
+
+/* =========================================================
+   09. 스위치 설정
+========================================================= */
+
+.toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-height: 44px;
+    padding: 8px 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.toggle-list .toggle-row + .toggle-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.toggle-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    width: 42px;
+    height: 24px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    background: #33435e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+
+    transition: background var(--transition);
+}
+
+.toggle-row input[type="checkbox"]::before {
+    content: "";
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #c8d4e6;
+
+    transition:
+        transform var(--transition),
+        background var(--transition);
+}
+
+.toggle-row input[type="checkbox"]:checked {
+    background: var(--blue);
+    border-color: #5aabff;
+}
+
+.toggle-row input[type="checkbox"]:checked::before {
+    transform: translateX(18px);
+    background: #fff;
+}
+
+.toggle-row input[type="checkbox"]:disabled {
+    opacity: 0.45;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    margin: 15px 0;
+}
+
+.checkbox-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   10. 패널 및 대시보드
+========================================================= */
+
+.panel,
+.stat-card,
+.compare-card,
+.player-card,
+.motion-card,
+.metric-card {
+    min-width: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 32, 56, 0.97),
+            rgba(11, 19, 35, 0.97)
+        );
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+}
+
+.panel,
+.compare-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 22px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.panel-header h3::before {
+    content: "";
+
+    width: 3px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+    background: var(--blue);
+
+    box-shadow: 0 0 10px rgba(35, 135, 255, 0.4);
+}
+
+.panel-header select {
+    max-width: 100%;
+    min-height: 36px;
+    padding: 7px 11px;
+
+    font-size: 12px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-heading > div:first-child > span {
+    color: var(--blue-light);
+
+    font-family: var(--font-sport);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin-top: 3px;
+    font-size: 28px;
+}
+
+.section-heading p {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   11. 메인 히어로 배너
+========================================================= */
+
+.hero-card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 330px;
+
+    padding: 38px 44px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(108, 170, 255, 0.27);
+    border-radius: var(--radius-xl);
+
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(22, 111, 221, 0.4),
+            transparent 55%
+        ),
+        linear-gradient(
+            115deg,
+            #0a152e 0%,
+            #102a52 55%,
+            #0b1a35 100%
+        );
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.24);
+}
+
+.hero-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        repeating-linear-gradient(
+            -55deg,
+            transparent 0,
+            transparent 25px,
+            rgba(255, 255, 255, 0.022) 26px,
+            rgba(255, 255, 255, 0.022) 27px
+        );
+}
+
+.hero-card::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #44bfff,
+            #1967ec,
+            #ff7638
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 13px;
+
+    color: #8fc5ff;
+
+    font-family: var(--font-sport);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.hero-content h2 {
+    font-family: var(--font-sport);
+    font-size: clamp(58px, 5.2vw, 88px);
+    font-weight: 900;
+    line-height: 0.91;
+    letter-spacing: -1px;
+
+    color: #fff;
+}
+
+.hero-content h2 em {
+    color: var(--orange);
+    font-style: italic;
+
+    text-shadow:
+        0 0 35px rgba(255, 118, 56, 0.24);
+}
+
+.hero-content p {
+    max-width: 500px;
+
+    margin: 20px 0;
+
+    color: #bfcee5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hero-visual {
+    position: relative;
+
+    width: 46%;
+    max-width: 520px;
+
+    flex-shrink: 0;
+
+    filter:
+        drop-shadow(0 25px 30px rgba(0, 0, 0, 0.3));
+}
+
+.hero-visual svg {
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================================
+   12. 통계 카드
+========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    position: relative;
+
+    padding: 23px;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.stat-card::after {
+    content: "";
+
+    position: absolute;
+    right: -40px;
+    bottom: -65px;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    background: rgba(35, 135, 255, 0.09);
+    filter: blur(20px);
+
+    pointer-events: none;
+}
+
+.stat-card > svg {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+
+    width: 26px;
+    height: 26px;
+
+    color: var(--blue-light);
+}
+
+.stat-card:nth-child(2) > svg {
+    color: var(--cyan);
+}
+
+.stat-card:nth-child(3) > svg {
+    color: var(--orange);
+}
+
+.stat-card:nth-child(4) > svg {
+    color: var(--purple);
+}
+
+.stat-card p {
+    padding-right: 26px;
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card strong {
+    font-family: var(--font-sport);
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stat-card > span {
+    margin-left: 5px;
+
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.two-column-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================================================
+   13. 선수 관리
+========================================================= */
+
+.player-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+
+    gap: 20px;
+}
+
+.player-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    padding: 22px;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.player-card.active,
+.player-card.selected {
+    border-color: rgba(50, 182, 255, 0.75);
+    box-shadow: var(--shadow-blue);
+}
+
+.player-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--cyan)
+        );
+}
+
+.player-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+
+    flex-shrink: 0;
+
+    border: 2px solid rgba(108, 177, 255, 0.4);
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #264772,
+            #122746
+        );
+
+    color: #fff;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    overflow: hidden;
+}
+
+.player-avatar img,
+img.player-avatar {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+}
+
+.player-card h3 {
+    font-size: 20px;
+}
+
+.player-number {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+
+    color: rgba(168, 195, 235, 0.16);
+
+    font-family: var(--font-sport);
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+.player-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    text-align: center;
+}
+
+.player-details > div {
+    padding: 12px 5px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border-radius: 10px;
+}
+
+.player-details small {
+    display: block;
+    color: var(--text-muted);
+}
+
+.player-details strong {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--silver-light);
+    font-size: 17px;
+}
+
+.player-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   14. 동작 선택
+========================================================= */
+
+.category-tabs,
+.comparison-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    max-width: 100%;
+
+    padding: 6px 0;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+
+    scrollbar-width: thin;
+}
+
+.category-tabs button,
+.comparison-tabs button {
+    flex: 0 0 auto;
+
+    min-height: 43px;
+    padding: 11px 17px;
+
+    border-radius: 11px;
+
+    color: var(--text-secondary);
+    background: rgba(20, 32, 55, 0.85);
+
+    white-space: nowrap;
+}
+
+.category-tabs button.active,
+.comparison-tabs button.active {
+    background:
+        linear-gradient(
+            130deg,
+            rgba(35, 135, 255, 0.3),
+            rgba(35, 135, 255, 0.1)
+        );
+
+    border-color: rgba(73, 156, 255, 0.65);
+    color: #fff;
+
+    box-shadow: var(--shadow-blue);
+}
+
+.motion-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(215px, 100%), 1fr));
+
+    gap: 16px;
+}
+
+.motion-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 13px;
+
+    min-height: 175px;
+
+    padding: 21px;
+
+    text-align: left;
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.motion-card.selected,
+.motion-card.active {
+    border-color: var(--blue);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(26, 75, 136, 0.9),
+            rgba(12, 28, 56, 0.96)
+        );
+
+    box-shadow: var(--shadow-blue);
+}
+
+.motion-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.motion-card p {
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.motion-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 13px;
+
+    color: var(--blue-light);
+    background: rgba(35, 135, 255, 0.12);
+}
+
+.motion-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.motion-card[data-category="shooting"] .motion-icon {
+    color: var(--orange);
+    background: rgba(255, 118, 56, 0.12);
+}
+
+.motion-card[data-category="dribbling"] .motion-icon {
+    color: var(--cyan);
+    background: rgba(41, 223, 255, 0.1);
+}
+
+.motion-card[data-category="defense"] .motion-icon {
+    color: var(--green);
+    background: rgba(53, 231, 160, 0.1);
+}
+
+.motion-card[data-category="footwork"] .motion-icon {
+    color: var(--purple);
+    background: rgba(165, 138, 255, 0.12);
+}
+
+.favorite-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    width: 35px;
+    height: 35px;
+    min-height: 35px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--text-muted);
+}
+
+.favorite-button.active {
+    color: var(--yellow);
+}
+
+.favorite-button.active svg {
+    fill: var(--yellow);
+}
+
+.motion-detail {
+    border-color: rgba(35, 135, 255, 0.45);
+}
+
+.metric-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.metric-tag,
+.metric-tags > span,
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 11px;
+
+    border: 1px solid rgba(58, 149, 255, 0.24);
+    border-radius: 8px;
+
+    background: rgba(35, 135, 255, 0.09);
+    color: #a7d0ff;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   15. AI 자세분석
+========================================================= */
+
+.analysis-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        310px;
+
+    align-items: start;
+    gap: 19px;
+}
+
+.analysis-main {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+.analysis-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+.analysis-sidebar .panel {
+    gap: 13px;
+    padding: 18px;
+}
+
+.analysis-sidebar select {
+    width: 100%;
+}
+
+.video-stage {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(96, 151, 222, 0.3);
+    border-radius: 17px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #0c1b31,
+            #02050b 75%
+        );
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.28);
+}
+
+.video-stage video {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #020409;
+}
+
+.video-stage video.mirrored {
+    transform: scaleX(-1);
+}
+
+.video-stage .overlay-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+#analysisGridCanvas {
+    z-index: 2;
+}
+
+#analysisTrajectoryCanvas,
+#comparePathA,
+#comparePathB {
+    z-index: 3;
+}
+
+#analysisPoseCanvas,
+#compareCanvasA,
+#compareCanvasB {
+    z-index: 4;
+}
+
+#analysisAngleCanvas {
+    z-index: 5;
+}
+
+#analysisBallCanvas {
+    z-index: 6;
+}
+
+#analysisEditCanvas {
+    z-index: 7;
+}
+
+.interaction-canvas.active,
+.interaction-canvas.editing,
+.interaction-canvas.selecting {
+    pointer-events: auto;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+#analysisPoseCanvas,
+#compareCanvasA,
+#compareCanvasB {
+    filter:
+        drop-shadow(0 0 3px rgba(41, 223, 255, 0.25));
+}
+
+.video-stage > canvas:not(.overlay-canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(26, 65, 116, 0.4),
+            rgba(3, 7, 15, 0.96)
+        );
+
+    pointer-events: none;
+}
+
+.video-placeholder > svg {
+    width: clamp(40px, 5vw, 70px);
+    height: clamp(40px, 5vw, 70px);
+
+    color: var(--blue-light);
+
+    stroke-width: 1.3;
+
+    filter:
+        drop-shadow(0 0 15px rgba(35, 135, 255, 0.35));
+}
+
+.video-placeholder h3 {
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 700;
+}
+
+.video-placeholder p {
+    font-size: 13px;
+}
+
+/* =========================================================
+   16. 영상 HUD
+========================================================= */
+
+.video-hud {
+    position: absolute;
+    inset: 0;
+
+    z-index: 9;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 16px;
+
+    pointer-events: none;
+}
+
+.hud-top,
+.hud-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.hud-top > span,
+.hud-bottom > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 30px;
+
+    padding: 6px 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+
+    background: rgba(0, 5, 14, 0.71);
+
+    color: #f3f8ff;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+#analysisLiveStatus {
+    color: var(--cyan);
+    letter-spacing: 1.2px;
+}
+
+#analysisLiveStatus.live {
+    color: #fff;
+    background: rgba(210, 35, 56, 0.9);
+}
+
+#analysisTimer {
+    font-family: var(--font-sport);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#analysisFPS {
+    color: var(--green);
+}
+
+.hud-bottom .detected,
+.hud-bottom .success {
+    color: var(--green);
+    border-color: rgba(53, 231, 160, 0.4);
+}
+
+.hud-bottom .warning {
+    color: var(--yellow);
+    border-color: rgba(255, 207, 88, 0.35);
+}
+
+.hud-bottom .lost,
+.hud-bottom .error {
+    color: var(--red);
+    border-color: rgba(255, 82, 107, 0.35);
+}
+
+.countdown-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 15;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(0, 0, 0, 0.38);
+
+    color: #fff;
+
+    font-family: var(--font-sport);
+    font-size: clamp(90px, 14vw, 190px);
+    font-weight: 900;
+
+    text-shadow: 0 0 40px var(--blue);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   17. 영상 컨트롤러
+========================================================= */
+
+.video-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    padding: 15px 18px;
+
+    background: var(--panel-dark);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.video-controls .control-row {
+    justify-content: center;
+}
+
+.video-controls select,
+.control-row select {
+    min-height: 38px;
+    padding: 7px 10px;
+}
+
+#analysisTime,
+#compareTimeA,
+#compareTimeB {
+    color: var(--silver);
+
+    font-family: var(--font-sport);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+#analysisTimeline,
+#syncTimeline,
+#threeTimeline {
+    accent-color: var(--blue);
+}
+
+#compareTimelineA {
+    accent-color: var(--player-a);
+}
+
+#compareTimelineB {
+    accent-color: var(--player-b);
+}
+
+/* =========================================================
+   18. 수치 분석 카드
+========================================================= */
+
+.metrics-grid,
+.detail-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+
+    gap: 15px;
+}
+
+.metric-card {
+    position: relative;
+
+    padding: 19px;
+
+    overflow: hidden;
+}
+
+.metric-card .metric-label,
+.metric-card > p {
+    margin-bottom: 7px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.metric-value,
+.metric-card > strong {
+    display: inline-block;
+
+    font-family: var(--font-sport);
+    font-size: 39px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+
+    color: #fff;
+}
+
+.metric-unit {
+    margin-left: 5px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.metric-card small {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.metric-card.good {
+    border-color: rgba(53, 231, 160, 0.32);
+}
+
+.metric-card.warning {
+    border-color: rgba(255, 207, 88, 0.32);
+}
+
+.metric-card.bad {
+    border-color: rgba(255, 82, 107, 0.35);
+}
+
+.metric-card.good .metric-value {
+    color: var(--green);
+}
+
+.metric-card.warning .metric-value {
+    color: var(--yellow);
+}
+
+.metric-card.bad .metric-value {
+    color: var(--red);
+}
+
+.positive {
+    color: var(--green) !important;
+}
+
+.negative {
+    color: var(--red) !important;
+}
+
+.neutral {
+    color: var(--text-secondary) !important;
+}
+
+.estimated {
+    color: var(--yellow);
+}
+
+/* =========================================================
+   19. 비교분석
+========================================================= */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.compare-card {
+    position: relative;
+
+    gap: 14px;
+    padding: 18px;
+
+    overflow: hidden;
+}
+
+.compare-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+}
+
+.athlete-a {
+    border-color: rgba(50, 182, 255, 0.38);
+}
+
+.athlete-b {
+    border-color: rgba(255, 131, 63, 0.38);
+}
+
+.athlete-a::before {
+    background:
+        linear-gradient(
+            90deg,
+            #006dff,
+            #32d8ff
+        );
+}
+
+.athlete-b::before {
+    background:
+        linear-gradient(
+            90deg,
+            #ff5828,
+            #ffb261
+        );
+}
+
+.athlete-a .panel-header h3::before {
+    background: var(--player-a);
+}
+
+.athlete-b .panel-header h3::before {
+    background: var(--player-b);
+}
+
+.player-a-color,
+.player-b-color {
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 29px;
+    height: 29px;
+
+    padding: 0 6px;
+
+    border-radius: 8px;
+
+    font-family: var(--font-sport);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.player-a-color {
+    color: var(--player-a);
+    background: rgba(50, 182, 255, 0.13);
+}
+
+.player-b-color {
+    color: var(--player-b);
+    background: rgba(255, 131, 63, 0.13);
+}
+
+.athlete-a .video-stage {
+    border-color: rgba(50, 182, 255, 0.45);
+}
+
+.athlete-b .video-stage {
+    border-color: rgba(255, 131, 63, 0.45);
+}
+
+.athlete-b .btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #e96d2d,
+            #bd431b
+        );
+
+    border-color: rgba(255, 173, 121, 0.5);
+
+    box-shadow: var(--shadow-orange);
+}
+
+.compare-card .button-group {
+    gap: 8px;
+}
+
+.compare-card .button-group button {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.compare-card .control-row {
+    justify-content: center;
+}
+
+.compare-card .control-row label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sync-panel {
+    border-color: rgba(61, 145, 255, 0.3);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(21, 48, 88, 0.92),
+            rgba(14, 24, 43, 0.96),
+            rgba(53, 35, 31, 0.6)
+        );
+}
+
+.sync-panel .control-row {
+    justify-content: center;
+}
+
+#comparisonOverlayPanel .video-stage {
+    max-height: 75vh;
+}
+
+#comparisonOverlayCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#comparisonTable td:nth-child(2) {
+    color: var(--player-a);
+    font-weight: 700;
+}
+
+#comparisonTable td:nth-child(3) {
+    color: var(--player-b);
+    font-weight: 700;
+}
+
+#comparisonTable td:nth-child(4) {
+    font-weight: 700;
+}
+
+.youtube-player:empty {
+    display: none;
+}
+
+.youtube-player iframe {
+    display: block;
+
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+
+    border: 0;
+    border-radius: 14px;
+
+    background: black;
+}
+
+/* =========================================================
+   20. 3D 동작분석
+========================================================= */
+
+.three-viewport {
+    position: relative;
+
+    width: 100%;
+    height: clamp(400px, 61vh, 820px);
+
+    overflow: hidden;
+
+    border: 1px solid rgba(70, 156, 255, 0.35);
+    border-radius: 17px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #122848 0%,
+            #071225 60%,
+            #030710 100%
+        );
+
+    box-shadow:
+        inset 0 0 70px rgba(0, 0, 0, 0.25);
+
+    touch-action: none;
+}
+
+.three-viewport canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    outline: none;
+}
+
+.three-viewport:empty::before {
+    content: "3D MOTION VIEW";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: rgba(132, 187, 255, 0.35);
+
+    font-family: var(--font-sport);
+    font-size: clamp(22px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    pointer-events: none;
+}
+
+#comparisonThreeViewport {
+    height: clamp(350px, 56vh, 700px);
+}
+
+[data-three-view].active {
+    color: white;
+    background: var(--blue);
+    border-color: var(--blue-light);
+}
+
+/* =========================================================
+   21. 생체역학 및 궤적
+========================================================= */
+
+.phase-timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+
+    overflow-x: auto;
+
+    padding: 10px 0;
+}
+
+.phase-item {
+    position: relative;
+
+    min-width: 145px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(81, 153, 255, 0.27);
+    border-radius: 13px;
+
+    background: rgba(35, 135, 255, 0.08);
+}
+
+.phase-item strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: white;
+}
+
+.phase-item span {
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+.phase-item.active {
+    border-color: var(--cyan);
+    box-shadow: var(--shadow-blue);
+}
+
+#trajectoryDisplay {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+#shotDetails > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.035);
+}
+
+#shotDetails strong {
+    color: var(--orange-light);
+    font-size: 21px;
+}
+
+/* =========================================================
+   22. 그래프
+========================================================= */
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 320px;
+
+    min-width: 0;
+}
+
+.chart-container.chart-large {
+    height: 410px;
+}
+
+.chart-container canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.chart-container.compact {
+    height: 230px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+.chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.chart-legend-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+/* =========================================================
+   23. 분석 테이블
+========================================================= */
+
+.table-scroll {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 530px;
+
+    border-collapse: collapse;
+
+    text-align: center;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table th {
+    padding: 15px 16px;
+
+    background: rgba(40, 65, 103, 0.55);
+    color: #bcd2f2;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 15px 16px;
+
+    border-top: 1px solid var(--border);
+
+    color: #dbe6f8;
+
+    white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.022);
+}
+
+.data-table td:first-child,
+.data-table th:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td button {
+    min-height: 33px;
+
+    margin: 2px;
+    padding: 6px 10px;
+
+    font-size: 12px;
+}
+
+.data-table .value-highlight {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.quality-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 4px 9px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quality-badge.high {
+    color: var(--green);
+    background: rgba(53, 231, 160, 0.1);
+}
+
+.quality-badge.medium {
+    color: var(--yellow);
+    background: rgba(255, 207, 88, 0.1);
+}
+
+.quality-badge.low {
+    color: var(--red);
+    background: rgba(255, 82, 107, 0.1);
+}
+
+/* =========================================================
+   24. 주요 장면 및 사진
+========================================================= */
+
+.keyframe-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+
+    gap: 15px;
+}
+
+.keyframe-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    background: var(--bg-secondary);
+
+    cursor: pointer;
+}
+
+.keyframe-card img,
+.keyframe-card canvas {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+    background: #03060c;
+}
+
+.keyframe-card figcaption,
+.keyframe-info {
+    padding: 12px;
+}
+
+.keyframe-card strong {
+    display: block;
+    margin-bottom: 4px;
+
+    font-size: 13px;
+}
+
+.keyframe-card small {
+    color: var(--text-muted);
+}
+
+.keyframe-time {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    padding: 4px 8px;
+
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.75);
+
+    color: white;
+
+    font-family: var(--font-sport);
+    font-size: 15px;
+}
+
+#snapshotImage {
+    width: 100%;
+    max-height: 68vh;
+
+    object-fit: contain;
+
+    border-radius: 13px;
+
+    background: #020409;
+}
+
+/* =========================================================
+   25. 피드백 시스템
+========================================================= */
+
+.feedback-list,
+#reportStrengths,
+#reportImprovements,
+#reportTraining,
+#progressFeedback {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feedback-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 16px;
+
+    background: rgba(35, 135, 255, 0.07);
+
+    border: 1px solid rgba(35, 135, 255, 0.19);
+    border-left: 3px solid var(--blue);
+    border-radius: 11px;
+}
+
+.feedback-item > svg {
+    margin-top: 3px;
+    flex-shrink: 0;
+
+    color: var(--blue-light);
+}
+
+.feedback-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.feedback-item p {
+    color: #b4c5e0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.feedback-item.good,
+.feedback-item.success {
+    border-color: rgba(53, 231, 160, 0.2);
+    border-left-color: var(--green);
+    background: rgba(53, 231, 160, 0.055);
+}
+
+.feedback-item.warning {
+    border-color: rgba(255, 207, 88, 0.2);
+    border-left-color: var(--yellow);
+    background: rgba(255, 207, 88, 0.055);
+}
+
+.feedback-item.error {
+    border-color: rgba(255, 82, 107, 0.2);
+    border-left-color: var(--red);
+    background: rgba(255, 82, 107, 0.055);
+}
+
+.training-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: rgba(100, 160, 255, 0.06);
+}
+
+.training-card h4 {
+    color: var(--blue-light);
+}
+
+.training-card p {
+    font-size: 13px;
+}
+
+/* =========================================================
+   26. 분석 기록
+========================================================= */
+
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.record-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.record-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.record-icon {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: rgba(35, 135, 255, 0.12);
+    color: var(--blue-light);
+}
+
+.record-item strong {
+    font-size: 15px;
+}
+
+.record-item p {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* =========================================================
+   27. 빈 데이터 및 안내
+========================================================= */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 210px;
+
+    padding: 35px 20px;
+
+    border: 1px dashed var(--border-light);
+    border-radius: 17px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+}
+
+.empty-state svg {
+    width: 44px;
+    height: 44px;
+
+    color: #5b7da9;
+
+    stroke-width: 1.4;
+}
+
+.empty-state h3 {
+    color: var(--text-secondary);
+}
+
+.empty-message {
+    padding: 13px;
+
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.info-message,
+.notice {
+    padding: 14px 17px;
+
+    background: rgba(35, 135, 255, 0.07);
+
+    border: 1px solid rgba(35, 135, 255, 0.18);
+    border-radius: 11px;
+
+    color: #a7c8f3;
+
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.notice {
+    background: rgba(255, 207, 88, 0.055);
+    border-color: rgba(255, 207, 88, 0.18);
+    color: #d7be86;
+}
+
+.guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 16px 0;
+}
+
+.guide-list p {
+    position: relative;
+
+    padding: 12px 14px 12px 32px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.guide-list p::before {
+    content: "✓";
+
+    position: absolute;
+    left: 12px;
+
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* =========================================================
+   28. 리포트 디자인
+========================================================= */
+
+.report-document {
+    width: 100%;
+    max-width: 1120px;
+
+    margin: 0 auto;
+    padding: 38px;
+
+    border-radius: 20px;
+
+    background: #f4f7fc;
+    color: #16223a;
+
+    box-shadow: var(--shadow);
+}
+
+.report-document p,
+.report-document small {
+    color: #53657f;
+}
+
+.report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 25px 28px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #07162e,
+            #12366b
+        );
+
+    color: #fff;
+}
+
+.report-header h2 {
+    font-family: var(--font-sport);
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.report-header p {
+    color: #b8d0ef;
+    font-size: 12px;
+}
+
+.report-section {
+    margin-top: 28px;
+}
+
+.report-section > h3 {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #d6e1f1;
+
+    color: #123565;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.report-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.report-info-grid > div {
+    padding: 14px;
+
+    background: white;
+
+    border: 1px solid #dbe4f1;
+    border-radius: 11px;
+}
+
+.report-document .metric-card {
+    background: #fff;
+    border-color: #d8e2f0;
+    box-shadow: none;
+}
+
+.report-document .metric-card strong,
+.report-document .metric-value {
+    color: #123565;
+}
+
+.report-document .metric-card p,
+.report-document .metric-card small,
+.report-document .metric-unit {
+    color: #596e8c;
+}
+
+.report-document .table-scroll {
+    border-color: #d8e2f0;
+}
+
+.report-document .data-table th {
+    background: #163969;
+    color: white;
+}
+
+.report-document .data-table td {
+    color: #203657;
+    background: #fff;
+    border-color: #dbe4f0;
+}
+
+.report-document .data-table tbody tr:nth-child(even) td {
+    background: #eef3fa;
+}
+
+.report-document .chart-container {
+    padding: 8px;
+
+    border: 1px solid #dbe4f1;
+    border-radius: 12px;
+
+    background: white;
+}
+
+.report-document .feedback-item {
+    color: #183659;
+    background: #edf4ff;
+}
+
+.report-document .feedback-item p {
+    color: #435d80;
+}
+
+.report-document .training-card {
+    background: white;
+    border-color: #d7e2f2;
+}
+
+.report-document .training-card h4 {
+    color: #1458b4;
+}
+
+.report-document .keyframe-card {
+    background: white;
+    border-color: #dbe4f1;
+}
+
+.report-document textarea {
+    background: white;
+    color: #172d4c;
+    border-color: #cddaea;
+}
+
+.report-document textarea::placeholder {
+    color: #778ba9;
+}
+
+#reportTrajectoryCanvas {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 12px;
+}
+
+#printedCoachNotes {
+    display: none;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.report-footer {
+    margin-top: 35px;
+    padding-top: 17px;
+
+    border-top: 2px solid #d7e1ef;
+
+    text-align: center;
+}
+
+.report-footer p {
+    font-size: 11px;
+}
+
+.report-footer strong {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #183b70;
+
+    font-family: var(--font-sport);
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   29. 설정 및 시스템 진단
+========================================================= */
+
+#page-settings .panel > .field + .field {
+    margin-top: 4px;
+}
+
+#systemDiagnostics {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.diagnostic-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.diagnostic-row span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.diagnostic-row strong {
+    font-size: 13px;
+}
+
+#storageInfo:empty {
+    display: none;
+}
+
+/* =========================================================
+   30. 팝업 및 대화상자
+========================================================= */
+
+.modal {
+    position: fixed;
+
+    width: min(620px, calc(100% - 30px));
+    max-width: 100%;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 25px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid rgba(122, 170, 235, 0.3);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #162642,
+            #0a1325
+        );
+
+    color: var(--text);
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.6);
+}
+
+.modal[open] {
+    animation: modalEnter 220ms ease both;
+}
+
+.modal::backdrop {
+    background: rgba(0, 4, 12, 0.76);
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.modal-small {
+    width: min(430px, calc(100% - 30px));
+}
+
+.modal-large {
+    width: min(1050px, calc(100% - 30px));
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    font-size: 21px;
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.modal form .modal-header {
+    margin-bottom: 0;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 22px;
+
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border);
+}
+
+.modal form .modal-actions {
+    margin-top: 4px;
+}
+
+.modal > p {
+    margin: 12px 0;
+}
+
+.modal details {
+    margin-top: 15px;
+    color: var(--text-secondary);
+}
+
+.modal summary {
+    cursor: pointer;
+}
+
+.modal pre {
+    max-height: 230px;
+
+    padding: 12px;
+
+    overflow: auto;
+
+    border-radius: 8px;
+
+    background: #060b15;
+    color: #c3d6f1;
+
+    font-size: 12px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#calibrationCanvas {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #03060b;
+
+    touch-action: none;
+    cursor: crosshair;
+}
+
+#recordPickerSearch {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   31. 로딩 화면
+========================================================= */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    display: grid;
+    place-items: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(18, 53, 103, 0.99),
+            rgba(4, 8, 17, 0.99)
+        );
+}
+
+.loading-content {
+    width: min(390px, 100%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.loading-star {
+    font-size: 78px;
+    line-height: 1;
+
+    color: #d8e9ff;
+
+    filter:
+        drop-shadow(0 0 30px rgba(80, 164, 255, 0.55));
+
+    animation: starPulse 1.8s ease infinite;
+}
+
+.loading-content h1 {
+    margin-top: 15px;
+
+    font-family: var(--font-sport);
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.loading-content > p:first-of-type {
+    color: var(--blue-light);
+
+    font-family: var(--font-sport);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.loading-track {
+    width: 100%;
+    height: 5px;
+
+    margin: 30px 0 15px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    overflow: hidden;
+}
+
+#loadingProgress {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--cyan)
+        );
+
+    border-radius: 20px;
+
+    transition: width 250ms ease;
+
+    box-shadow: 0 0 15px var(--blue);
+}
+
+#loadingMessage {
+    font-size: 13px;
+    color: #b2c6e4;
+}
+
+#cancelLoading {
+    margin-top: 20px;
+}
+
+@keyframes starPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* =========================================================
+   32. 토스트 알림
+========================================================= */
+
+.toast-container {
+    position: fixed;
+    top: calc(22px + var(--safe-top));
+    right: calc(22px + var(--safe-right));
+
+    z-index: 11000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    width: min(380px, calc(100% - 32px));
+
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--blue);
+    border-radius: 13px;
+
+    background: rgba(15, 27, 48, 0.98);
+
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.35);
+
+    animation: toastEnter 260ms ease both;
+
+    pointer-events: auto;
+    overflow-wrap: anywhere;
+}
+
+.toast.success {
+    border-left-color: var(--green);
+}
+
+.toast.error {
+    border-left-color: var(--red);
+}
+
+.toast.warning {
+    border-left-color: var(--yellow);
+}
+
+.toast.info {
+    border-left-color: var(--blue);
+}
+
+.toast.removing {
+    animation: toastExit 220ms ease both;
+}
+
+@keyframes toastEnter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastExit {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+}
+
+/* =========================================================
+   33. 하단 정보
+========================================================= */
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 18px 30px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-family: var(--font-sport);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================================
+   34. 전체화면
+========================================================= */
+
+.video-stage:fullscreen,
+.video-stage:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    aspect-ratio: auto;
+
+    border: 0;
+    border-radius: 0;
+
+    background: black;
+}
+
+.video-stage:fullscreen video,
+.video-stage:-webkit-full-screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-stage:fullscreen .video-hud {
+    padding:
+        calc(25px + var(--safe-top))
+        calc(25px + var(--safe-right))
+        calc(25px + var(--safe-bottom))
+        calc(25px + var(--safe-left));
+}
+
+.video-stage:fullscreen .hud-top span,
+.video-stage:fullscreen .hud-bottom span {
+    font-size: 16px;
+}
+
+body.presentation-mode .sidebar,
+body.presentation-mode .mobile-navigation,
+body.presentation-mode .app-footer {
+    display: none;
+}
+
+body.presentation-mode .main-layout {
+    margin-left: 0;
+}
+
+body.presentation-mode .main-content {
+    max-width: none;
+    padding: 22px;
+}
+
+body.presentation-mode .video-stage {
+    max-height: 82vh;
+}
+
+/* =========================================================
+   35. 마우스 효과
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    button:hover:not(:disabled) {
+        background-color: rgba(79, 137, 216, 0.18);
+        border-color: rgba(109, 171, 255, 0.48);
+    }
+
+    .nav-item:hover {
+        background: rgba(61, 135, 235, 0.1);
+        color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        background:
+            linear-gradient(
+                135deg,
+                #3b9bff,
+                #1767ee
+            );
+
+        box-shadow: var(--shadow-blue);
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+        background: #243b60;
+        transform: translateY(-1px);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+        background: #dd304c;
+    }
+
+    .btn-success:hover:not(:disabled) {
+        background: #12966b;
+    }
+
+    .stat-card:hover,
+    .player-card:hover,
+    .motion-card:hover {
+        transform: translateY(-4px);
+
+        border-color: rgba(83, 158, 255, 0.5);
+
+        box-shadow:
+            0 16px 40px rgba(0, 0, 0, 0.3),
+            0 0 20px rgba(35, 135, 255, 0.08);
+    }
+
+    .data-table tbody tr:hover {
+        background: rgba(35, 135, 255, 0.075);
+    }
+
+    .keyframe-card:hover {
+        border-color: var(--blue);
+    }
+
+    .record-item:hover {
+        border-color: rgba(72, 147, 255, 0.4);
+        background: rgba(35, 135, 255, 0.06);
+    }
+
+    .favorite-button:hover {
+        color: var(--yellow);
+    }
+}
+
+/* =========================================================
+   36. 대형 모니터
+========================================================= */
+
+@media (min-width: 1700px) {
+
+    :root {
+        --sidebar-width: 280px;
+    }
+
+    .main-content {
+        padding: 34px 40px;
+    }
+
+    .analysis-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            350px;
+    }
+
+    .hero-card {
+        min-height: 390px;
+    }
+
+    .chart-container {
+        height: 365px;
+    }
+
+    .panel {
+        padding: 26px;
+    }
+
+    .motion-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+/* =========================================================
+   37. 노트북
+========================================================= */
+
+@media (max-width: 1400px) {
+
+    :root {
+        --sidebar-width: 230px;
+    }
+
+    .brand {
+        gap: 8px;
+        padding: 16px 12px;
+    }
+
+    .brand-logo {
+        width: 41px;
+        height: 41px;
+    }
+
+    .brand-text strong {
+        font-size: 23px;
+    }
+
+    .brand-text span {
+        font-size: 8px;
+    }
+
+    .main-content {
+        padding: 23px;
+    }
+
+    .topbar {
+        padding-left: 23px;
+        padding-right: 23px;
+    }
+
+    .hero-card {
+        padding: 33px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .analysis-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            278px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .stat-card strong {
+        font-size: 43px;
+    }
+
+    .chart-container {
+        height: 290px;
+    }
+}
+
+/* =========================================================
+   38. 아이패드 및 작은 노트북
+========================================================= */
+
+@media (max-width: 1180px) {
+
+    .analysis-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analysis-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .analysis-sidebar .panel:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .analysis-sidebar .button-stack {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .compare-card {
+        padding: 14px;
+    }
+
+    .compare-card .panel-header {
+        align-items: flex-start;
+    }
+
+    .compare-card .panel-header select {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: 41%;
+    }
+
+    .hero-content h2 {
+        font-size: 62px;
+    }
+
+    .report-document {
+        padding: 27px;
+    }
+}
+
+/* =========================================================
+   39. 태블릿 사이드바
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --sidebar-width: 260px;
+        --header-height: 72px;
+    }
+
+    .sidebar {
+        transform: translateX(-105%);
+        visibility: hidden;
+    }
+
+    .sidebar.open,
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .main-layout {
+        margin-left: 0;
+    }
+
+    .mobile-menu {
+        display: inline-flex;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .hero-content h2 {
+        font-size: 68px;
+    }
+
+    .hero-visual {
+        width: 43%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            minmax(0, 1.25fr)
+            minmax(0, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .three-viewport {
+        height: 55vh;
+        min-height: 390px;
+    }
+}
+
+/* =========================================================
+   40. 스마트폰 및 아이패드 세로 화면
+========================================================= */
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: 66px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding:
+            16px
+            calc(15px + var(--safe-right))
+            calc(100px + var(--safe-bottom))
+            calc(15px + var(--safe-left));
+    }
+
+    .page:not([hidden]) {
+        gap: 16px;
+    }
+
+    .topbar {
+        gap: 8px;
+
+        padding:
+            calc(10px + var(--safe-top))
+            15px
+            10px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 8px;
+    }
+
+    .topbar-left h1 {
+        font-size: 19px;
+    }
+
+    .topbar-left p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .topbar-right > button[data-page="settings"] {
+        display: none;
+    }
+
+    .player-selector {
+        padding: 0 8px;
+    }
+
+    .player-selector select {
+        min-width: 75px;
+        max-width: 120px;
+        font-size: 13px;
+    }
+
+    .player-selector svg {
+        display: none;
+    }
+
+    .icon-button {
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-heading > div:first-child > span {
+        font-size: 13px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .hero-card {
+        min-height: 310px;
+        padding: 27px;
+    }
+
+    .hero-content h2 {
+        font-size: clamp(51px, 10vw, 68px);
+    }
+
+    .hero-content p {
+        max-width: 320px;
+        font-size: 13px;
+    }
+
+    .hero-visual {
+        position: absolute;
+        right: -65px;
+        top: 20px;
+
+        width: 65%;
+
+        opacity: 0.45;
+    }
+
+    .eyebrow {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card strong {
+        font-size: 40px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card > svg {
+        width: 21px;
+        height: 21px;
+
+        top: 16px;
+        right: 16px;
+    }
+
+    .panel,
+    .compare-card {
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .panel-header h3 {
+        font-size: 16px;
+    }
+
+    .dashboard-grid,
+    .two-column-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .comparison-tabs {
+        position: sticky;
+        top: calc(var(--header-height) + var(--safe-top));
+        z-index: 30;
+
+        padding: 9px 0;
+
+        background: rgba(6, 9, 18, 0.94);
+    }
+
+    .comparison-tabs button,
+    .category-tabs button {
+        min-height: 40px;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .analysis-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analysis-sidebar .button-stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .source-toolbar,
+    .filter-bar {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .source-toolbar > button,
+    .source-toolbar > select {
+        flex: 1 1 calc(50% - 10px);
+        min-width: 0;
+    }
+
+    .source-toolbar > button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .source-toolbar select {
+        font-size: 13px;
+    }
+
+    .filter-bar > select {
+        flex: 1 1 140px;
+    }
+
+    .filter-bar > input[type="search"] {
+        flex-basis: 100%;
+    }
+
+    .motion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .motion-card {
+        min-height: 155px;
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .motion-card h3 {
+        font-size: 16px;
+    }
+
+    .motion-card p {
+        font-size: 11px;
+    }
+
+    .motion-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .favorite-button {
+        top: 10px;
+        right: 10px;
+    }
+
+    .metrics-grid,
+    .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .metric-card {
+        padding: 15px;
+    }
+
+    .metric-value,
+    .metric-card > strong {
+        font-size: 33px;
+    }
+
+    .video-stage {
+        border-radius: 13px;
+    }
+
+    .video-hud {
+        padding: 10px;
+    }
+
+    .hud-top > span,
+    .hud-bottom > span {
+        min-height: 24px;
+        padding: 4px 7px;
+        font-size: 10px;
+    }
+
+    #analysisTimer {
+        font-size: 16px;
+    }
+
+    .video-controls {
+        padding: 12px;
+    }
+
+    .video-controls .control-row {
+        gap: 8px;
+    }
+
+    .video-controls .icon-button {
+        width: 36px;
+        height: 36px;
+        min-height: 36px;
+    }
+
+    .play-button {
+        width: 43px;
+        height: 43px;
+        min-height: 43px;
+    }
+
+    #analysisTime {
+        font-size: 16px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    .chart-container.chart-large {
+        height: 320px;
+    }
+
+    .three-viewport,
+    #comparisonThreeViewport {
+        height: 52vh;
+        height: 52dvh;
+        min-height: 330px;
+    }
+
+    .keyframe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .report-document {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .report-header {
+        padding: 20px;
+    }
+
+    .report-header h2 {
+        font-size: 29px;
+    }
+
+    .report-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-section > h3 {
+        font-size: 16px;
+    }
+
+    .btn {
+        min-height: 44px;
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+    .app-footer {
+        display: none;
+    }
+
+    .mobile-navigation {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 80;
+
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+
+        min-height: calc(
+            var(--mobile-nav-height) + var(--safe-bottom)
+        );
+
+        padding:
+            8px
+            calc(8px + var(--safe-right))
+            calc(8px + var(--safe-bottom))
+            calc(8px + var(--safe-left));
+
+        background: rgba(8, 15, 29, 0.96);
+
+        border-top: 1px solid var(--border-light);
+
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+
+        box-shadow:
+            0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .mobile-navigation button {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        min-height: 53px;
+
+        padding: 5px;
+
+        background: transparent;
+
+        border: none;
+        border-radius: 12px;
+
+        color: #8296b7;
+    }
+
+    .mobile-navigation button svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-navigation button span {
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .mobile-navigation button.active {
+        color: #6ab6ff;
+        background: rgba(35, 135, 255, 0.1);
+    }
+
+    .mobile-navigation .mobile-main-action {
+        color: white;
+
+        background:
+            linear-gradient(
+                135deg,
+                #258aff,
+                #105bdc
+            );
+
+        border: 1px solid rgba(108, 181, 255, 0.5);
+
+        box-shadow:
+            0 0 18px rgba(35, 135, 255, 0.3);
+    }
+
+    .mobile-navigation .mobile-main-action.active {
+        color: white;
+        background: #1678fa;
+    }
+
+    .modal {
+        padding: 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 19px;
+    }
+
+    .toast-container {
+        top: calc(12px + var(--safe-top));
+        right: 12px;
+        width: calc(100% - 24px);
+    }
+}
+
+/* =========================================================
+   41. 작은 스마트폰
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .topbar-left p {
+        display: none;
+    }
+
+    .topbar-left h1 {
+        font-size: 17px;
+        white-space: nowrap;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .topbar-right > button[data-action="fullscreen"] {
+        display: none;
+    }
+
+    .player-selector select {
+        min-width: 65px;
+        max-width: 99px;
+        padding-right: 3px;
+    }
+
+    .topbar .icon-button {
+        width: 35px;
+        height: 38px;
+        min-height: 38px;
+    }
+
+    .topbar .icon-button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .hero-card {
+        padding: 23px 20px;
+        min-height: 300px;
+    }
+
+    .hero-content h2 {
+        font-size: 54px;
+    }
+
+    .hero-content .button-group {
+        gap: 8px;
+    }
+
+    .hero-content .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero-content .btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hero-visual {
+        width: 78%;
+        right: -85px;
+        top: 40px;
+        opacity: 0.35;
+    }
+
+    .stat-card strong {
+        font-size: 37px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group input {
+        flex: 1 1 180px;
+    }
+
+    .input-group button {
+        flex: 1 1 auto;
+    }
+
+    .button-group .btn {
+        flex: 1 1 125px;
+    }
+
+    .video-controls .control-row {
+        gap: 7px;
+    }
+
+    .video-controls .control-row select {
+        font-size: 12px;
+    }
+
+    .hud-bottom {
+        gap: 4px;
+    }
+
+    .hud-bottom > span {
+        font-size: 9px;
+        padding: 4px 5px;
+    }
+
+    .video-placeholder {
+        gap: 8px;
+    }
+
+    .video-placeholder h3 {
+        font-size: 16px;
+    }
+
+    .video-placeholder p {
+        font-size: 11px;
+    }
+
+    .video-placeholder > svg {
+        width: 37px;
+        height: 37px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .chart-container.chart-large {
+        height: 290px;
+    }
+
+    .record-item {
+        align-items: flex-start;
+    }
+
+    .record-actions {
+        width: 100%;
+    }
+
+    .record-actions button {
+        flex: 1;
+    }
+
+    .metric-card {
+        padding: 14px;
+    }
+
+    .metric-value,
+    .metric-card > strong {
+        font-size: 30px;
+    }
+
+    .metric-unit {
+        font-size: 12px;
+    }
+
+    .three-viewport {
+        min-height: 300px;
+    }
+
+    .category-tabs,
+    .comparison-tabs {
+        margin-right: -5px;
+    }
+
+    .report-document {
+        padding: 13px;
+    }
+
+    .report-header {
+        padding: 17px;
+    }
+
+    .report-info-grid {
+        gap: 8px;
+    }
+
+    .report-info-grid > div {
+        padding: 10px;
+    }
+
+    .modal-actions button {
+        flex: 1;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    input[type="url"],
+    input[type="date"],
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   42. 초소형 화면
+========================================================= */
+
+@media (max-width: 375px) {
+
+    .main-content {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .topbar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .topbar-left h1 {
+        font-size: 15px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 4px;
+    }
+
+    .player-selector {
+        padding: 0 5px;
+    }
+
+    .player-selector select {
+        min-width: 55px;
+        max-width: 78px;
+    }
+
+    .hero-content h2 {
+        font-size: 47px;
+    }
+
+    .hero-card {
+        padding: 20px 16px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card strong {
+        font-size: 32px;
+    }
+
+    .stat-card > svg {
+        width: 17px;
+        height: 17px;
+
+        top: 13px;
+        right: 13px;
+    }
+
+    .motion-card {
+        padding: 13px;
+    }
+
+    .motion-card h3 {
+        font-size: 14px;
+    }
+
+    .metric-value,
+    .metric-card > strong {
+        font-size: 27px;
+    }
+
+    .hud-bottom > span {
+        font-size: 8px;
+    }
+
+    .video-hud {
+        padding: 7px;
+    }
+
+    .mobile-navigation button span {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   43. 스마트폰 가로 모드
+========================================================= */
+
+@media
+    (orientation: landscape)
+    and (max-height: 550px) {
+
+    .topbar {
+        min-height: 53px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .topbar-left p {
+        display: none;
+    }
+
+    .topbar-left h1 {
+        font-size: 18px;
+    }
+
+    .main-content {
+        padding-top: 12px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .video-stage {
+        max-height: 78vh;
+        max-height: 78dvh;
+    }
+
+    .three-viewport,
+    #comparisonThreeViewport {
+        min-height: 240px;
+        height: 78dvh;
+    }
+
+    .mobile-navigation {
+        min-height: 53px;
+        padding-top: 4px;
+        padding-bottom: calc(4px + var(--safe-bottom));
+    }
+
+    .mobile-navigation button {
+        flex-direction: row;
+        min-height: 43px;
+    }
+
+    .modal {
+        max-height: 95dvh;
+    }
+}
+
+/* =========================================================
+   44. 세로 영상 대응
+========================================================= */
+
+.video-stage.portrait {
+    aspect-ratio: 9 / 16;
+
+    max-height: 78vh;
+    max-height: 78dvh;
+
+    width: auto;
+    max-width: 100%;
+
+    margin-inline: auto;
+}
+
+.video-stage.square {
+    aspect-ratio: 1 / 1;
+}
+
+.comparison-grid .video-stage.portrait {
+    max-height: 65vh;
+    max-height: 65dvh;
+}
+
+.video-stage.portrait video,
+.video-stage.square video {
+    object-fit: contain;
+}
+
+/* =========================================================
+   45. 저사양 기기 최적화
+========================================================= */
+
+body.low-power .arena-glow,
+body.low-power .arena-grid,
+body.low-power .arena-lights {
+    display: none;
+}
+
+body.low-power .topbar,
+body.low-power .mobile-navigation,
+body.low-power .hud-top > span,
+body.low-power .hud-bottom > span {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.low-power .panel,
+body.low-power .stat-card,
+body.low-power .metric-card,
+body.low-power .motion-card,
+body.low-power .compare-card {
+    box-shadow: none;
+}
+
+body.low-power canvas {
+    filter: none !important;
+}
+
+body.low-power *,
+body.low-power *::before,
+body.low-power *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+}
+
+/* =========================================================
+   46. 애니메이션 최소화 접근성
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================================
+   47. 고대비 접근성
+========================================================= */
+
+@media (prefers-contrast: more) {
+
+    :root {
+        --text-secondary: #d8e4f8;
+        --text-muted: #b8cae7;
+        --border: rgba(183, 209, 255, 0.42);
+        --border-light: rgba(196, 220, 255, 0.6);
+    }
+
+    .panel,
+    .stat-card,
+    .motion-card,
+    .compare-card {
+        background: #0c162a;
+    }
+}
+
+/* =========================================================
+   48. PDF 및 A4 보고서 인쇄
+========================================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 13mm;
+}
+
+@media print {
+
+    :root {
+        color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+
+        animation: none !important;
+        transition: none !important;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        margin: 0;
+        padding: 0;
+
+        overflow: visible !important;
+
+        background: white !important;
+        color: #101828 !important;
+
+        font-size: 10pt;
+    }
+
+    .arena-background,
+    .sidebar,
+    .sidebar-backdrop,
+    .topbar,
+    .mobile-navigation,
+    .app-footer,
+    .loading-screen,
+    .toast-container,
+    .modal,
+    .no-print,
+    .page:not(#page-reports),
+    #coachNotes {
+        display: none !important;
+    }
+
+    .app-shell,
+    .main-layout,
+    .main-content {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        min-height: 0 !important;
+        height: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+    }
+
+    #page-reports {
+        display: block !important;
+
+        margin: 0;
+        padding: 0;
+    }
+
+    #reportDocument {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+
+        background: white !important;
+        color: #14223a !important;
+    }
+
+    .report-header {
+        padding: 15px 18px;
+        border-radius: 8px;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-header h2 {
+        font-size: 24pt;
+    }
+
+    .report-header h3 {
+        font-size: 13pt;
+    }
+
+    .report-section {
+        margin-top: 18px;
+        break-inside: auto;
+    }
+
+    .report-section > h3 {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+
+        font-size: 13pt;
+
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .report-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .report-info-grid > div {
+        padding: 9px;
+    }
+
+    .report-document .metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .report-document .metric-card {
+        padding: 11px;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-document .metric-value,
+    .report-document .metric-card > strong {
+        font-size: 23pt;
+    }
+
+    .report-document .metric-unit {
+        font-size: 9pt;
+    }
+
+    .report-document .table-scroll {
+        overflow: visible !important;
+    }
+
+    .report-document .data-table {
+        width: 100%;
+        min-width: 0;
+
+        table-layout: fixed;
+
+        font-size: 8.5pt;
+    }
+
+    .report-document .data-table th,
+    .report-document .data-table td {
+        padding: 7px 5px;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .report-document .data-table thead {
+        display: table-header-group;
+    }
+
+    .report-document .data-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-document .two-column-grid {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .report-document .chart-container {
+        width: 100%;
+        height: 215px;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-document canvas {
+        max-width: 100% !important;
+    }
+
+    .report-document .keyframe-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .report-document .keyframe-card,
+    .report-document .feedback-item,
+    .report-document .training-card,
+    #reportTrajectoryCanvas {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-document .feedback-item {
+        padding: 10px;
+    }
+
+    .report-document .feedback-item p,
+    .report-document .training-card p {
+        font-size: 9pt;
+        line-height: 1.6;
+    }
+
+    #printedCoachNotes {
+        display: block !important;
+
+        min-height: 70px;
+
+        padding: 12px;
+
+        border: 1px solid #c9d6e8;
+        border-radius: 7px;
+
+        color: #14223a;
+        background: #fff;
+
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .report-footer {
+        margin-top: 20px;
+        padding-top: 12px;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .report-footer p {
+        font-size: 8pt;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    a {
+        color: #134e9e;
+        text-decoration: none;
+    }
+}
+
+/* =========================================================
+   END OF SILVERSTAR BASKETBALL LAB PRO
+========================================================= */
